@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration & Verification</title>
+    
+    <!-- تنسيقات الـ CSS -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background: #a8c7d6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        form {
+            background-color: rgb(115, 116, 211);
+            padding: 20px;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        form input {
+            background-color: #3e35b8da;
+            border: 1px solid transparent;
+            outline: none;
+            color: white;
+            padding: 10px 12px;
+            width: 100%;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        form input::placeholder {
+            color: #d0cdeb;
+        }
+
+        form input:focus {
+            border-color: #ffffff;
+        }
+
+        form button {
+            background-color: #5279d6da;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            padding: 10px 15px;
+            width: 100%;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            margin-top: 5px;
+        }
+
+        form button:hover {
+            background-color: #3b5fbe;
+        }
+
+        /* قسم إدخال رمز OTP */
+        #otpSection {
+            display: none;
+            background-color: rgb(115, 116, 211);
+            padding: 20px;
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            text-align: center;
+            color: white;
+        }
+
+        #otpSection p {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- نموذج التسجيل الأول -->
+    <form id="signupForm">
+        <input type="text" id="firstName" placeholder="first name" required>
+        <input type="text" id="lastName" placeholder="last name" required>
+        <input type="text" id="username" placeholder="user name" required>
+        <input type="email" id="email" placeholder="email" required>
+        <input type="password" id="password" placeholder="password" required>
+        <button type="submit" id="sendBtn">send</button>
+    </form>
+
+    <!-- نموذج إدخال رمز التحقق (يظهر بعد إرسال النموذج الأول) -->
+    <div id="otpSection">
+        <p>Please enter the OTP sent to your email:</p>
+        <form id="otpForm">
+            <input type="text" id="otpInput" placeholder="Enter OTP Code" required style="text-align: center; letter-spacing: 2px;">
+            <button type="submit">Verify & Register</button>
+        </form>
+    </div>
+</div>
+
+<!-- أكواد JavaScript للربط والتحكم -->
+<script>
+    let userEmail = "";
+
+    // 1. عند إرسال نموذج التسجيل
+    document.getElementById('signupForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        userEmail = document.getElementById('email').value;
+
+        const formData = {
+            firstName: document.getElementById('firstName').value,
+            lastName: document.getElementById('lastName').value,
+            username: document.getElementById('username').value,
+            email: userEmail,
+            password: document.getElementById('password').value
+        };
+
+        try {
+            // إرسال البيانات للـ Backend لإرسال الرمز عبر Infobip
+            const response = await fetch('/api/send-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert('تم إرسال رمز التحقق إلى بريدك الإلكتروني!');
+                document.getElementById('signupForm').style.display = 'none';
+                document.getElementById('otpSection').style.display = 'block';
+            } else {
+                alert(result.message || 'حدث خطأ أثناء إرسال الرمز.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            // إظهار واجهة OTP لتجربة الشكل عند عدم توفر السيرفر حالياً
+            alert('تعذر الاتصال بالسيرفر. (سيتم إظهار شاشة الـ OTP لتجربة الواجهة)');
+            document.getElementById('signupForm').style.display = 'none';
+            document.getElementById('otpSection').style.display = 'block';
+        }
+    });
+
+    // 2. عند إدخال رمز OTP والضغط على زر التأكيد
+    document.getElementById('otpForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const otpCode = document.getElementById('otpInput').value;
+
+        try {
+            const response = await fetch('/api/verify-and-save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: userEmail, otp: otpCode })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert('تم التأكيد بنجاح وحفظ البيانات!');
+                window.location.reload();
+            } else {
+                alert(result.message || 'رمز التحقق غير صحيح.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('حدث خطأ أثناء التأكيد من السيرفر.');
+        }
+    });
+</script>
+
+</body>
+</html>
