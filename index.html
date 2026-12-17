@@ -22,8 +22,15 @@ blockquote{margin:12px 0;padding:12px 18px;border:2px solid var(--accent);border
 .with-audio{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .listen{display:flex;flex-direction:column;align-items:center;line-height:1.4}
 .listen button{width:44px;height:44px;border-radius:50%;border:0;background:var(--main);color:var(--page);font-size:18px;cursor:pointer}
-.listen small{font-size:.55em}
+.listen small{font-size:.55em;text-align:center;max-width:11em}
 @media print{.listen{display:none}}
+.refs{margin:36px -44px -36px;padding:24px 44px;background:#2b3440;color:#fff;border-radius:0 0 18px 18px}
+.refs strong{font-size:1.3em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:12px}
+.cols b{display:block;line-height:1.6;margin-bottom:4px}
+.cols a{display:block;color:#cfe0ff;font-size:.85em}
+@media (max-width:600px){.refs{margin:30px -20px -20px;padding:20px;border-radius:0}}
+@media print{.refs{margin:24px 0 0;padding:16px}.cols a::after{content:" " attr(href);direction:ltr;unicode-bidi:isolate;display:block;word-break:break-all;font-size:.85em}}
 </style>
 </head>
 <body>
@@ -33,14 +40,35 @@ blockquote{margin:12px 0;padding:12px 18px;border:2px solid var(--accent);border
 <p style="text-align:center">إعداد الطالب: سليمان عبد الله عبد الحميد<br>الصف: أول ثانوي 1/1<br>المعلم: سليمان العويس</p>
 </header>
 
-<h2>المقدمة</h2>
+<h2 class="with-audio">المقدمة
+<span class="listen">
+<button type="button" aria-label="استمع المقدمة">▶</button>
+<small>استمع المقدمة</small>
+</span>
+</h2>
+<!-- الصوت ينحط هنا (قسم: المقدمة): اكتب اسم ملف الصوت بين علامتي التنصيص في src -->
+<audio src="المقدمه.mp3">المقدمه</audio>
 <p>الحمد لله، والصلاة والسلام على رسول الله، أما بعد: فالحوار وسيلة أساسية للتواصل بين الناس، به نتبادل الأفكار ونحل الخلافات ونصل إلى الحقيقة. واختلاف الناس في آرائهم أمر طبيعي، لكن الطريقة التي ندير بها هذا الاختلاف هي التي تجعله سببًا للتعلم أو سببًا للخصومة. ولا يحقق الحوار غايته إلا إذا التزم أطرافه بآداب تحفظ الاحترام بينهم. ويتناول هذا البحث معنى الحوار الهادف وأهميته ومكانته في الإسلام وآدابه ومعوقاته.</p>
 
-<h2>مفهوم الحوار الهادف</h2>
+<h2 class="with-audio">مفهوم الحوار الهادف
+<span class="listen">
+<button type="button" aria-label="استمع مفهوم الحوار الهادف">▶</button>
+<small>استمع مفهوم الحوار الهادف</small>
+</span>
+</h2>
+<!-- الصوت ينحط هنا (قسم: مفهوم الحوار الهادف): اكتب اسم ملف الصوت بين علامتي التنصيص في src -->
+<audio src="مفهوم الحوار الهادف.mp3">مفهوم الحوار الهادف</audio>
 <p>الحوار في اللغة من «الحَوْر»، ومعناه الرجوع، والمحاورة هي مراجعة الكلام. أما في الاصطلاح فهو حديث بين طرفين أو أكثر حول موضوع معين، بأسلوب هادئ بعيد عن التعصب. ويكون هادفًا حين يقصد الوصول إلى الحق أو الفهم أو الإصلاح، لا مجرد الغلبة على الطرف الآخر.</p>
 <p>ويختلف الحوار عن الجدال المذموم؛ فالمحاور يبحث عن الصواب ويستمع، أما المجادل المتعصب فيبحث عن الانتصار لنفسه ولو على حساب الحق.</p>
 
-<h2>أهمية الحوار</h2>
+<h2 class="with-audio">أهمية الحوار
+<span class="listen">
+<button type="button" aria-label="استمع أهمية الحوار">▶</button>
+<small>استمع أهمية الحوار</small>
+</span>
+</h2>
+<!-- الصوت ينحط هنا (قسم: أهمية الحوار): اكتب اسم ملف الصوت بين علامتي التنصيص في src -->
+<audio src="أهمية الحوار.mp3"أهمية الحوار></audio>
 <ul>
 <li>يقرّب وجهات النظر ويقلل النزاع.</li>
 <li>ينمّي التفكير ومهارة التعبير والثقة بالنفس.</li>
@@ -51,19 +79,26 @@ blockquote{margin:12px 0;padding:12px 18px;border:2px solid var(--accent);border
 
 <h2 class="with-audio">الحوار في القرآن والسنة
 <span class="listen">
-<button type="button" id="play" aria-label="استمع الآية">▶</button>
-<small id="note">استمع الآية</small>
+<button type="button" aria-label="استمع الحوار في القرآن والسنة">▶</button>
+<small>استمع الحوار في القرآن والسنة</small>
 </span>
 </h2>
-<!-- الصوت ينحط هنا: اكتب اسم ملف الصوت أو رابطه بين علامتي التنصيص في src -->
-<audio id="ayah" src="آيه.mp4">أيه</audio>
+<!-- الصوت ينحط هنا (قسم: الحوار في القرآن والسنة): اكتب اسم ملف الصوت بين علامتي التنصيص في src -->
+<audio src="الحوار في القران و السنة.mp3">الحوار في القرآن والسنة</audio>
 <p>اهتم الإسلام بالحوار وجعله طريقًا للدعوة، قال تعالى:</p>
 <blockquote>﴿ٱدْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِٱلْحِكْمَةِ وَٱلْمَوْعِظَةِ ٱلْحَسَنَةِ ۖ وَجَـٰدِلْهُم بِٱلَّتِى هِىَ أَحْسَنُ ۚ إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَن ضَلَّ عَن سَبِيلِهِۦ ۖ وَهُوَ أَعْلَمُ بِٱلْمُهْتَدِينَ﴾ [النحل: 125]</blockquote>
 <p>وأمر الله موسى وهارون باللين مع فرعون رغم طغيانه، فقال:</p>
 <blockquote>﴿فَقُولَا لَهُ قَوْلًا لَّيِّنًا لَّعَلَّهُ يَتَذَكَّرُ أَوْ يَخْشَىٰ﴾ [طه: 44]</blockquote>
 <p>وقال النبي صلى الله عليه وسلم: «من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت» (متفق عليه). ومن أروع الأمثلة استماعه صلى الله عليه وسلم إلى عتبة بن ربيعة حتى فرغ من كلامه، ثم قال له: «أقد فرغت يا أبا الوليد؟»، ثم بدأ يرد عليه.</p>
 
-<h2>آداب الحوار الهادف</h2>
+<h2 class="with-audio">آداب الحوار الهادف
+<span class="listen">
+<button type="button" aria-label="استمع آداب الحوار الهادف">▶</button>
+<small>استمع آداب الحوار الهادف</small>
+</span>
+</h2>
+<!-- الصوت ينحط هنا (قسم: آداب الحوار الهادف): اكتب اسم ملف الصوت بين علامتي التنصيص في src -->
+<audio src="اداب الحوار الهادف.mp3">آداب الحوار الهادف</audio>
 <h3>إخلاص النية</h3>
 <p>أن يكون القصد الوصول إلى الحق، لا التفاخر أو إحراج الآخرين.</p>
 <h3>حسن الاستماع</h3>
@@ -81,10 +116,14 @@ blockquote{margin:12px 0;padding:12px 18px;border:2px solid var(--accent);border
 <h3>ترك الجدال العقيم</h3>
 <p>قال صلى الله عليه وسلم: «أنا زعيم ببيت في ربض الجنة لمن ترك المراء وإن كان محقًا» (رواه أبو داود).</p>
 
-<h2>الحوار في وسائل التواصل</h2>
-<p>أصبح كثير من الحوار اليوم مكتوبًا عبر الإنترنت، ولأن القارئ لا يسمع نبرة الصوت فقد يُساء الفهم بسهولة. لذلك ينبغي التأني قبل الرد، والتأكد من صحة المعلومة قبل نشرها، وتجنب السخرية والإساءة، ومعاملة الآخرين كما لو كانوا أمامنا.</p>
-
-<h2>معوقات الحوار الناجح</h2>
+<h2 class="with-audio">معوقات الحوار الناجح
+<span class="listen">
+<button type="button" aria-label="استمع معوقات الحوار الناجح">▶</button>
+<small>استمع معوقات الحوار الناجح</small>
+</span>
+</h2>
+<!-- الصوت ينحط هنا (قسم: معوقات الحوار الناجح): اكتب اسم ملف الصوت بين علامتي التنصيص في src -->
+<audio src="معوقات الحوار الهادف.mp3">معوقات الحوار الناجح</audio>
 <ul>
 <li>التعصب للرأي ورفض الاستماع.</li>
 <li>الغضب والانفعال.</li>
@@ -93,26 +132,34 @@ blockquote{margin:12px 0;padding:12px 18px;border:2px solid var(--accent);border
 <li>الجهل بموضوع الحوار.</li>
 </ul>
 
-<h2>الخاتمة</h2>
+<h2 class="with-audio">الخاتمة
+<span class="listen">
+<button type="button" aria-label="استمع الخاتمة">▶</button>
+<small>استمع الخاتمة</small>
+</span>
+</h2>
+<!-- الصوت ينحط هنا (قسم: الخاتمة): اكتب اسم ملف الصوت بين علامتي التنصيص في src -->
+<audio src="الخاتمة.mp3">الخاتمة</audio>
 <p>يتبين مما سبق أن الحوار الهادف خُلق رفيع دعا إليه الإسلام، وأنه يقوم على الإخلاص وحسن الاستماع والاحترام والدليل وقبول الحق. ونوصي بممارسة هذه الآداب في البيت والمدرسة ووسائل التواصل، لأنها تبني مجتمعًا متفاهمًا متماسكًا.</p>
 
-<h2>المراجع</h2>
-<ul>
-<li>القرآن الكريم.</li>
-<li>صحيح البخاري وصحيح مسلم.</li>
-<li>سنن أبي داود.</li>
-<li>السيرة النبوية لابن هشام.</li>
-<li>أصول الحوار وآدابه في الإسلام، صالح بن عبد الله بن حميد.</li>
-</ul>
+<footer class="refs">
+<strong>المراجع</strong>
+<div class="cols"><div><b>القرآن الكريم</b><a href="https://quran.com" target="_blank" rel="noopener">quran.com ↗</a></div><div><b>صحيح البخاري وصحيح مسلم</b><a href="https://sunnah.com/bukhari" target="_blank" rel="noopener">صحيح البخاري ↗</a><a href="https://sunnah.com/muslim" target="_blank" rel="noopener">صحيح مسلم ↗</a></div><div><b>سنن أبي داود</b><a href="https://sunnah.com/abudawud" target="_blank" rel="noopener">sunnah.com ↗</a></div><div><b>السيرة النبوية لابن هشام</b><a href="https://shamela.ws/book/23833" target="_blank" rel="noopener">المكتبة الشاملة ↗</a></div><div><b>أصول الحوار وآدابه في الإسلام، صالح بن حميد</b><a href="https://www.goodreads.com/book/show/34272017" target="_blank" rel="noopener">صفحة الكتاب ↗</a></div></div>
+</footer>
 </main>
 <script>
-var audio=document.getElementById('ayah'),btn=document.getElementById('play'),note=document.getElementById('note');
-btn.onclick=function(){
-  if(!audio.getAttribute('src')){note.textContent='لم يُضف الصوت بعد';return;}
-  if(audio.paused){audio.play().catch(function(){note.textContent='تعذر تشغيل الصوت';});}else{audio.pause();}
-};
-audio.onplay=function(){btn.textContent='❚❚';};
-audio.onpause=function(){btn.textContent='▶';};
+document.querySelectorAll('.with-audio').forEach(function(h){
+  var btn=h.querySelector('button'),note=h.querySelector('small'),audio=h.nextElementSibling;
+  while(audio.tagName!=='AUDIO'){audio=audio.nextElementSibling;}
+  btn.onclick=function(){
+    if(!audio.getAttribute('src')){note.textContent='لم يُضف الصوت بعد';return;}
+    if(!audio.paused){audio.pause();return;}
+    document.querySelectorAll('audio').forEach(function(a){a.pause();});
+    audio.play().catch(function(){note.textContent='تعذر تشغيل الصوت';});
+  };
+  audio.onplay=function(){btn.textContent='❚❚';};
+  audio.onpause=function(){btn.textContent='▶';};
+});
 </script>
 </body>
 </html>
