@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <style>
+<style>
     :root {
       --primary: #0c4a6e;
       --secondary: #0284c7;
@@ -33,44 +33,18 @@
       line-height: 1.5;
     }
 
-    .toolbar {
-      max-width: 210mm;
-      margin: 0 auto 14px auto;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-print {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #ffffff;
-      border: none;
-      padding: 10px 22px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(12, 74, 110, 0.2);
-      transition: transform 0.15s ease;
-    }
-
-    .btn-print:hover {
-      transform: translateY(-1px);
-    }
-
     .page-sheet {
-      width: 210mm;
+      max-width: 1200px;
+      width: 100%;
       min-height: 297mm;
       margin: 0 auto;
       background: var(--card-bg);
-      padding: 14mm 12mm;
+      padding: 16px 18px;
       border-radius: 12px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
       border-top: 8px solid var(--primary);
     }
 
-    /* الترويسة */
     .header {
       text-align: center;
       border-bottom: 2px solid #e2e8f0;
@@ -104,14 +78,9 @@
       text-align: right;
     }
 
-    .meta-grid strong {
-      color: var(--primary);
-    }
+    .meta-grid strong { color: var(--primary); }
 
-    /* عناوين الأقسام */
-    .section {
-      margin-bottom: 14px;
-    }
+    .section { margin-bottom: 14px; }
 
     .section-title {
       font-size: 16px;
@@ -122,112 +91,43 @@
       padding: 5px 10px;
       border-radius: 6px;
       margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* مربعات الصور التفاعلية */
-    .img-slot-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-top: 6px;
     }
 
     .img-slot {
       width: 100%;
-      height: 100px;
-      border: 1.8px dashed #94a3b8;
+      height: 155px;
+      margin-top: 8px;
+      border: 1.5px solid #cbd5e1;
       border-radius: 8px;
       background: #f8fafc;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       color: #64748b;
       font-size: 11px;
       font-weight: 500;
-      padding: 6px;
-      cursor: pointer;
+      padding: 3px;
       overflow: hidden;
-      position: relative;
-      transition: border-color 0.2s, background 0.2s;
     }
-
-    .img-slot:hover {
-      border-color: var(--secondary);
-      background: #f0f9ff;
+.img-slot,
+    .img-slot.small,
+    .img-slot.tall,
+    .section-colors .img-slot.small,
+    .section-history .img-slot.small {
+      height: auto;
     }
 
     .img-slot img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      display: block;
       border-radius: 6px;
     }
 
-    .img-slot.small {
-      height: 78px;
-    }
-
-    .img-slot.tall {
-      height: 120px;
-    }
-
-    .img-actions {
-      display: flex;
-      gap: 6px;
-      justify-content: center;
-    }
-
-    .btn-img-action {
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: var(--text-main);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn-img-action.change:hover {
-      background: #e0f2fe;
-      border-color: var(--secondary);
-      color: var(--primary);
-    }
-
-    .btn-img-action.delete {
-      color: #dc2626;
-      border-color: #fecaca;
-    }
-
-    .btn-img-action.delete:hover {
-      background: #fef2f2;
-      border-color: #dc2626;
-    }
-
-    /* شبكات البطاقات */
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
     .card {
       border: 1px solid #cbd5e1;
@@ -266,7 +166,6 @@
       margin-left: 4px;
     }
 
-    /* صناديق الأسئلة */
     .qa-box {
       margin-top: 8px;
       background: #f8fafc;
@@ -277,11 +176,8 @@
       font-size: 11.5px;
     }
 
-    .qa-box strong {
-      color: var(--accent);
-    }
+    .qa-box strong { color: var(--accent); }
 
-    /* الجداول */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -295,15 +191,8 @@
       text-align: right;
     }
 
-    th {
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    tr:nth-child(even) td {
-      background: #f8fafc;
-    }
+    th { background: var(--primary); color: #ffffff; font-weight: 700; }
+    tr:nth-child(even) td { background: #f8fafc; }
 
     ul.clean-list {
       list-style: none;
@@ -334,58 +223,25 @@
       text-align: center;
     }
 
-    /* إعدادات الطباعة A4 */
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 6mm;
-      }
-
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-
-      .no-print,
-      .toolbar,
-      .img-actions {
-        display: none !important;
-      }
-
-      .page-sheet {
-        width: 100%;
-        min-height: auto;
-        box-shadow: none;
-        border-radius: 0;
-        padding: 6mm;
-        margin: 0;
-      }
-
-      .img-slot {
-        border-style: solid;
-        border-color: #cbd5e1;
+      @page { size: A4 portrait; margin: 6mm; }
+      body { background: #ffffff; padding: 0; }
+      .page-sheet { max-width: 100%; width: 100%; min-height: auto; box-shadow: none; border-radius: 0; padding: 6mm; margin: 0; }
+      .section-colors .img-slot.small,
+      .section-history .img-slot.small {
+        height: 135px;
       }
     }
 
     @media (max-width: 820px) {
-      .page-sheet {
-        width: 100%;
-        padding: 14px;
-      }
-      .grid-4, .grid-3, .grid-2, .meta-grid {
-        grid-template-columns: 1fr;
-      }
+      .page-sheet { width: 100%; padding: 14px; }
+      .grid-4, .grid-3, .grid-2, .meta-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <div class="toolbar no-print">
-    <button class="btn-print" onclick="window.print()">طباعة / حفظ PDF (A4)</button>
-  </div>
-
   <main class="page-sheet">
-    <!-- الترويسة -->
     <header class="header">
       <h1>بحث علمي: عجائب البحار والمحيطات</h1>
       <p class="subtitle">أسرار الكائنات البحرية، الظواهر الطبيعية، والمخاطر البيئية</p>
@@ -405,7 +261,8 @@
             <h3><span class="badge-num">1</span>قنديل البحر المكعب</h3>
             <p>جسمه شفاف وله لوامس طويلة؛ يُعد من أكثر الكائنات البحرية سمّية، وقد تكون لسعته قاتلة خلال دقائق.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="jellyfish" data-label="مكان صورة قنديل البحر المكعب"></div>
+          <!-- صورة قنديل البحر المكعب -->
+          <div class="img-slot"><img src="images/WhatsApp Image 2026-12-27 at 6.08.37 AM (5).jpeg" alt="قنديل البحر المكعب" onerror="this.parentElement.textContent='مكان صورة قنديل البحر المكعب'" /></div>
         </div>
 
         <div class="card">
@@ -413,7 +270,8 @@
             <h3><span class="badge-num">2</span>الأخطبوط ذو الحلقات الزرقاء</h3>
             <p>صغير الحجم ويتميز بحلقاته الزرقاء اللامعة، وسُمّه شديد الخطورة ولا يوجد له ترياق محدد.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="octopus" data-label="مكان صورة الأخطبوط ذو الحلقات الزرقاء"></div>
+          <!-- صورة الأخطبوط ذو الحلقات الزرقاء -->
+          <div class="img-slot"><img src="images/WhatsApp Image 2026-12-27 at 6.08.37 AM (4).jpeg" alt="الأخطبوط ذو الحلقات الزرقاء" onerror="this.parentElement.textContent='مكان صورة الأخطبوط ذو الحلقات الزرقاء'" /></div>
         </div>
 
         <div class="card">
@@ -421,7 +279,8 @@
             <h3><span class="badge-num">3</span>السمكة الصخرية</h3>
             <p>تتشابه ألوانها وشكلها مع الصخور، والدوس على أشواكها يسبب ألماً وخطراً شديداً.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="stonefish" data-label="مكان صورة السمكة الصخرية"></div>
+          <!-- صورة السمكة الصخرية -->
+          <div class="img-slot"><img src="images/WhatsApp Image 2026-12-27 at 6.08.37 AM (3).jpeg" alt="السمكة الصخرية" onerror="this.parentElement.textContent='مكان صورة السمكة الصخرية'" /></div>
         </div>
 
         <div class="card">
@@ -429,7 +288,8 @@
             <h3><span class="badge-num">4</span>القرش الأبيض الكبير</h3>
             <p>من الأسماك المفترسة الضخمة في المحيطات، وعضته خطيرة وقد تكون مميتة في حالات نادرة.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="shark" data-label="مكان صورة القرش الأبيض الكبير"></div>
+          <!-- صورة القرش الأبيض الكبير -->
+          <div class="img-slot"><img src="images/WhatsApp Image 2026-12-27 at 6.08.37 AM.jpeg" alt="القرش الأبيض الكبير" onerror="this.parentElement.textContent='مكان صورة القرش الأبيض الكبير'" /></div>
         </div>
       </div>
 
@@ -439,10 +299,9 @@
       </div>
     </section>
 
-    <!-- 2 & 3: النباتات البحرية + فقرة ود -->
+    <!-- 2 & 3: فقرة ود + أهمية النباتات البحرية -->
     <section class="section">
       <div class="grid-2">
-        <!-- فقرة ود -->
         <div>
           <h2 class="section-title">2. فقرة ود: لماذا يبدو البحر بألوان مختلفة؟</h2>
           <p style="font-size: 11.2px; color: var(--text-muted); margin-bottom: 4px;">
@@ -463,13 +322,13 @@
               <tr><td><strong>الرمادي والداكن</strong></td><td>الغيوم والعواصف وقلة ضوء الشمس</td></tr>
             </tbody>
           </table>
-          <div class="img-slot-wrapper" data-slot="sea_colors" data-size="small" data-label="مكان صورة تدرج ألوان البحر"></div>
+          <!-- صورة تدرج ألوان البحر (فقرة ود) -->
+          <div class="img-slot small"><img src="images/WhatsApp Image 2026-12-27 at 6.08.37 AM (2).jpeg" alt="تدرج ألوان البحر" onerror="this.parentElement.textContent='مكان صورة تدرج ألوان البحر'" /></div>
           <div class="qa-box">
             <strong>س:</strong> ما لون الماء النقي؟ &nbsp;|&nbsp; <strong>ج:</strong> عديم اللون تقريباً.
           </div>
         </div>
 
-        <!-- أهمية النباتات البحرية -->
         <div>
           <h2 class="section-title">3. أهمية النباتات البحرية</h2>
           <ul class="clean-list">
@@ -480,7 +339,8 @@
             <li>تساعد في تنقية المياه لتبقى صافية.</li>
             <li>تمتص الكربون لتخفف من تغير المناخ.</li>
           </ul>
-          <div class="img-slot-wrapper" data-slot="sea_plants" data-size="tall" data-label="مكان صورة الأعشاب والنباتات البحرية"></div>
+          <!-- صورة الشعاب المرجانية والبيئة البحرية -->
+          <div class="img-slot tall"><img src="images/WhatsApp Image 2026-12-27 at 6.08.22 AM.jpeg" alt="الأعشاب والنباتات البحرية" onerror="this.parentElement.textContent='مكان صورة الأعشاب والنباتات البحرية'" /></div>
           <div class="qa-box">
             <strong>س:</strong> ماذا توفر النباتات البحرية للحيوانات؟ &nbsp;|&nbsp; <strong>ج:</strong> الغذاء والأكسجين.<br />
             <strong>س:</strong> كيف تحمي الكائنات الصغيرة؟ &nbsp;|&nbsp; <strong>ج:</strong> تحميها من المفترسات.
@@ -498,7 +358,8 @@
             <h3>1. التقاء التيارات البحرية</h3>
             <p><strong>السبب:</strong> التقاء التيارات واختلاف سرعتها.<br /><strong>الحل:</strong> تجنب الاقتراب ومراقبة التحذيرات.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="currents" data-size="small" data-label="مكان صورة التقاء التيارات البحرية"></div>
+          <!-- صورة التقاء التيارات البحرية -->
+          <div class="img-slot small"><img src="images/WhatsApp Image 2026-12-27 at 6.21.14 AM.jpeg" alt="التقاء التيارات البحرية" onerror="this.parentElement.textContent='مكان صورة التقاء التيارات البحرية'" /></div>
         </div>
 
         <div class="card">
@@ -506,7 +367,8 @@
             <h3>2. حطام سفينة غارقة</h3>
             <p><strong>السبب:</strong> حادث بحري أو اصطدام أو عطل.<br /><strong>الحل:</strong> الالتزام بالسلامة والصيانة الدورية.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="shipwreck" data-size="small" data-label="مكان صورة حطام سفينة"></div>
+          <!-- صورة حطام سفينة غارقة -->
+          <div class="img-slot small"><img src="images/WhatsApp Image 2026-12-27 at 6.21.14 AM (1).jpeg" alt="حطام سفينة غارقة" onerror="this.parentElement.textContent='مكان صورة حطام سفينة'" /></div>
         </div>
 
         <div class="card">
@@ -514,7 +376,8 @@
             <h3>3. الأمواج العاتية</h3>
             <p><strong>السبب:</strong> العواصف والرياح الشديدة.<br /><strong>الحل:</strong> الابتعاد عن الشواطئ وقت التحذيرات.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="waves" data-size="small" data-label="مكان صورة الأمواج العاتية"></div>
+          <!-- صورة الأمواج العاتية -->
+          <div class="img-slot small"><img src="images/WhatsApp Image 2026-12-27 at 6.21.14 AM (2).jpeg" alt="الأمواج العاتية" onerror="this.parentElement.textContent='مكان صورة الأمواج العاتية'" /></div>
         </div>
 
         <div class="card">
@@ -522,7 +385,8 @@
             <h3>4. سلحفاة عالقة في الشباك</h3>
             <p><strong>السبب:</strong> التلوث ومخلفات الصيد.<br /><strong>الحل:</strong> التخلص الآمن من الشباك والنفايات.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="turtle" data-size="small" data-label="مكان صورة سلحفاة عالقة في الشباك"></div>
+          <!-- صورة سلحفاة عالقة في الشباك -->
+          <div class="img-slot small"><img src="images/WhatsApp Image 2026-12-27 at 6.21.14 AM (3).jpeg" alt="سلحفاة عالقة في الشباك" onerror="this.parentElement.textContent='مكان صورة سلحفاة عالقة في الشباك'" /></div>
         </div>
 
         <div class="card">
@@ -530,7 +394,8 @@
             <h3>5. تلوث البحر بالنفط</h3>
             <p><strong>السبب:</strong> حادث أو تسرب من ناقلة نفط.<br /><strong>الحل:</strong> احتواء التسرب وتنظيف المياه.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="oil_spill" data-size="small" data-label="مكان صورة تلوث النفط"></div>
+          <!-- صورة تلوث البحر بالنفط -->
+          <div class="img-slot small"><img src="images/WhatsApp Image 2026-12-27 at 6.21.14 AM (4).jpeg" alt="تلوث البحر بالنفط" onerror="this.parentElement.textContent='مكان صورة تلوث النفط'" /></div>
         </div>
 
         <div class="card">
@@ -538,7 +403,8 @@
             <h3>6. ابيضاض الشعاب المرجانية</h3>
             <p><strong>السبب:</strong> ارتفاع حرارة مياه البحر.<br /><strong>الحل:</strong> الحد من التلوث وحماية البيئة.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="coral" data-size="small" data-label="مكان صورة ابيضاض الشعاب المرجانية"></div>
+          <!-- صورة ابيضاض الشعاب المرجانية -->
+          <div class="img-slot small"><img src="images/WhatsApp Image 2026-12-27 at 6.21.14 AM (6).jpeg" alt="ابيضاض الشعاب المرجانية" onerror="this.parentElement.textContent='مكان صورة ابيضاض الشعاب المرجانية'" /></div>
         </div>
       </div>
     </section>
@@ -552,7 +418,8 @@
             <h3>حادثة سفينة كوستا كونكورديا (13 يناير 2012)</h3>
             <p>اصطدمت السفينة السياحية بصخور ساحلية قرب جزيرة جيليو في إيطاليا، ما أدى إلى جنوحها وغرق جزء منها وإجلاء الركاب.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="costa" data-size="small" data-label="مكان صورة سفينة كوستا كونكورديا"></div>
+          <!-- صورة سفينة كوستا كونكورديا -->
+          <div class="img-slot small"><img src="images/WhatsApp Image 2026-12-27 at 6.21.14 AM (5).jpeg" alt="سفينة كوستا كونكورديا" onerror="this.parentElement.textContent='مكان صورة سفينة كوستا كونكورديا'" /></div>
         </div>
 
         <div class="card">
@@ -560,7 +427,8 @@
             <h3>زلزال وتسونامي لشبونة (1 نوفمبر 1755)</h3>
             <p>وقع يوم السبت في البرتغال؛ سببه زلزال قوي في المحيط الأطلسي أحدث أمواج تسونامي وأضراراً كبيرة في السواحل.</p>
           </div>
-          <div class="img-slot-wrapper" data-slot="lisbon" data-size="small" data-label="مكان صورة تسونامي لشبونة"></div>
+          <!-- صورة تسونامي يضرب منطقة ساحلية -->
+          <div class="img-slot small"><img src="images/WhatsApp Image 2026-12-27 at 6.21.13 AM.jpeg" alt="تسونامي لشبونة" onerror="this.parentElement.textContent='مكان صورة تسونامي لشبونة'" /></div>
         </div>
       </div>
 
@@ -575,168 +443,5 @@
     </div>
   </main>
 
-  <input type="file" id="globalFileInput" accept="image/*" style="display: none;" />
-
-  <!-- سكريبت إدارة الصور + الحفظ المحلي والسحابي -->
-  <script type="module">
-    const STORAGE_KEY = 'marine_research_images_v1';
-    const fileInput = document.getElementById('globalFileInput');
-    let activeSlot = null;
-    let imagesState = {};
-
-    // تحميل الصور المحفوظة محلياً
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) imagesState = JSON.parse(saved);
-    } catch (e) {
-      console.warn('localStorage unavailable', e);
-    }
-
-    // إعداد اختياري للربط السحابي (Firebase) عند الرغبة في المزامنة بين الأجهزة على GitHub Pages
-    let db = null;
-    let docRefFn = null;
-    let setDocFn = null;
-    let docRefObj = null;
-
-    async function initCloudSync() {
-      const config = window.__firebase_config ? JSON.parse(window.__firebase_config) : null;
-      if (!config) return;
-      try {
-        const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
-        const { getFirestore, doc, onSnapshot, setDoc } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
-        const app = initializeApp(config);
-        db = getFirestore(app);
-        setDocFn = setDoc;
-        docRefFn = doc;
-        docRefObj = doc(db, 'marine_research_public', 'shared_images');
-
-        onSnapshot(docRefObj, (snap) => {
-          if (snap.exists()) {
-            const data = snap.data() || {};
-            imagesState = { ...imagesState, ...data };
-            saveLocal();
-            renderAllSlots();
-          }
-        });
-      } catch (err) {
-        console.warn('Cloud sync disabled:', err);
-      }
-    }
-
-    function saveLocal() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(imagesState));
-      } catch (e) {
-        console.warn('Could not save to localStorage (quota exceeded?)', e);
-      }
-    }
-
-    async function saveCloud(slot, dataUrl) {
-      if (!docRefObj || !setDocFn) return;
-      try {
-        await setDocFn(docRefObj, { [slot]: dataUrl }, { merge: true });
-      } catch (e) {
-        console.warn('Cloud save failed:', e);
-      }
-    }
-
-    function compressImage(file, maxW = 600, quality = 0.72) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxW / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function renderSlot(wrapper) {
-      const slot = wrapper.dataset.slot;
-      const label = wrapper.dataset.label || 'مكان الصورة';
-      const sizeClass = wrapper.dataset.size ? ` ${wrapper.dataset.size}` : '';
-      const imgData = imagesState[slot];
-
-      wrapper.innerHTML = '';
-
-      const box = document.createElement('div');
-      box.className = `img-slot${sizeClass}`;
-      box.onclick = () => {
-        activeSlot = slot;
-        fileInput.value = '';
-        fileInput.click();
-      };
-
-      if (imgData) {
-        const img = document.createElement('img');
-        img.src = imgData;
-        img.alt = label;
-        box.appendChild(img);
-      } else {
-        box.innerHTML = `<span>${label}</span>`;
-      }
-
-      wrapper.appendChild(box);
-
-      const actions = document.createElement('div');
-      actions.className = 'img-actions no-print';
-
-      const changeBtn = document.createElement('button');
-      changeBtn.type = 'button';
-      changeBtn.className = 'btn-img-action change';
-      changeBtn.textContent = imgData ? 'تغيير' : 'إضافة صورة';
-      changeBtn.onclick = (e) => {
-        e.stopPropagation();
-        activeSlot = slot;
-        fileInput.value = '';
-        fileInput.click();
-      };
-      actions.appendChild(changeBtn);
-
-      if (imgData) {
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'btn-img-action delete';
-        delBtn.textContent = 'حذف';
-        delBtn.onclick = async (e) => {
-          e.stopPropagation();
-          delete imagesState[slot];
-          saveLocal();
-          renderSlot(wrapper);
-          await saveCloud(slot, '');
-        };
-        actions.appendChild(delBtn);
-      }
-
-      wrapper.appendChild(actions);
-    }
-
-    function renderAllSlots() {
-      document.querySelectorAll('.img-slot-wrapper').forEach(renderSlot);
-    }
-
-    fileInput.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !activeSlot) return;
-      const compressed = await compressImage(file);
-      imagesState[activeSlot] = compressed;
-      saveLocal();
-      const targetWrapper = document.querySelector(`.img-slot-wrapper[data-slot="${activeSlot}"]`);
-      if (targetWrapper) renderSlot(targetWrapper);
-      await saveCloud(activeSlot, compressed);
-    });
-
-    renderAllSlots();
-    initCloudSync();
-  </script>
 </body>
 </html>
