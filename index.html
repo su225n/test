@@ -9,29 +9,43 @@
 :root{--ink:#1d3440;--sea:#0e4c6d;--foam:#eef5f8;--paper:#fff;--coral:#0e4c6d;--line:#d3e2e9}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:Tajawal,Tahoma,sans-serif;background:#fff;color:var(--ink);padding:0;line-height:1.55;overflow-x:hidden}
-.book{display:grid;max-width:210mm;margin:auto;perspective:2600px;perspective-origin:50% 350px}
-.page{grid-area:1/1;min-width:0;background:var(--paper);padding:8mm;font-size:14px;position:relative}
-header{text-align:center;border-bottom:4px double var(--ink);padding-bottom:.5em}
-h1{font-size:2.5em;font-weight:900;line-height:1.25}
-.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3em 1em;border-top:1px solid var(--line);margin-top:.4em;padding-top:.3em;font-weight:500}
-h2{background:var(--ink);color:#fff;font-size:1.25em;padding:.15em .6em;margin:.65em 0 .5em;border-inline-start:8px solid var(--coral)}
-h3{font-size:1.05em;color:var(--sea);line-height:1.35}
-.grid{display:grid;gap:.6em}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr;align-items:start}
-article{border:1px solid var(--line);background:#fff;break-inside:avoid}
-article>div:last-child{padding:.35em .55em}
+.book{display:grid;max-width:210mm;margin:auto;perspective:2600px;perspective-origin:50% 350px;position:relative}
+.page{grid-area:1/1;min-width:0;background:var(--paper);padding:8mm;font-size:14px;position:relative;cursor:pointer;z-index:0}
+.page.under{z-index:1}
+.page.top{z-index:2}
+header{text-align:center;border-bottom:4px double var(--sea);padding-bottom:.5em}
+h1{font-size:3em;font-weight:900;line-height:1.25;color:var(--sea)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;border-top:1px solid var(--line);margin-top:.4em;padding-top:.35em;font-weight:500;color:var(--sea);text-align:right}
+h2{background:var(--sea);color:#fff;font-size:1.55em;padding:.15em .6em;margin:1.1em 0 .6em;border:0;border-radius:6px}
+h3{font-size:1.2em;color:var(--sea);line-height:1.35}
+.grid{display:grid;gap:.8em}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr;align-items:start}
+article{border:1px solid var(--line);background:#fff;break-inside:avoid;border-radius:6px;overflow:hidden}
+article>div:last-child{padding:.5em .65em}
 .ph{width:100%;aspect-ratio:4/3;background-color:#bcdde2;background-position:center;background-size:cover;background-repeat:no-repeat;position:relative}
+.ph.contain{background-size:contain;background-color:#f8fafc}
 .ph[data-missing]::after{content:"مفقود: " attr(data-src);position:absolute;inset:auto 6px 6px 6px;background:rgba(14,76,109,.88);color:#fff;font-size:11px;padding:3px 6px;border-radius:4px;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wide{aspect-ratio:16/9}
+.poster{aspect-ratio:3/2}
 article p{font-size:.93em}
 b.k{color:var(--coral)}
-.qa{background:var(--foam);border-top:3px solid var(--sea);padding:.4em .7em;margin-top:.5em;break-inside:avoid}
+.qa{background:var(--foam);border-top:2px solid var(--sea);border-radius:6px;padding:.65em .9em;margin-top:.6em;break-inside:avoid}
+.qa h3{margin-bottom:.35em}
+.qa ol{padding-inline-start:1.5em}
+.qa li{margin-bottom:.45em}
+/* إخفاء الإجابات افتراضياً حتى إدخال الرمز */
+.ans{display:none;color:#0f5132;font-weight:700;margin-inline-start:.35em}
+body.show-answers .ans{display:inline}
+.ans-block{display:none;margin-top:.6em;padding:.6em .8em;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;font-size:.92em}
+body.show-answers .ans-block{display:block}
+/* زر الإجابات الأسود الصغير */
+.ans-btn{position:fixed;top:10px;left:10px;z-index:30;background:#111;color:#fff;border:0;border-radius:6px;padding:5px 10px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);opacity:.88;transition:opacity .2s,transform .15s}
+.ans-btn:hover{opacity:1;transform:translateY(-1px)}
 table{width:100%;border-collapse:collapse;margin-top:.4em;font-size:.92em}
-th,td{border:1px solid var(--line);padding:.12em .45em;text-align:right}th{background:var(--foam)}
+th,td{border:1px solid var(--line);padding:.15em .45em;text-align:right}
+th{background:var(--foam);color:var(--sea)}
 i.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-inline-end:.35em;background:var(--c)}
 ul{padding-inline-start:1.2em}li::marker{color:var(--coral)}
-footer{margin-top:.8em;border-top:4px double var(--ink);padding-top:.35em;text-align:center;font-size:.88em;font-weight:700}
-.page{cursor:pointer}
-.book{position:relative}.page{z-index:1}.page.top{z-index:2}
+footer{margin-top:.8em;border-top:4px double var(--sea);padding-top:.35em;text-align:center;font-size:.88em;font-weight:700;color:var(--sea)}
 .flap{opacity:.5;position:absolute;inset:0;z-index:3;pointer-events:none;filter:drop-shadow(0 0 10px #0005)}.flap div{width:100%;height:100%;clip-path:polygon(0 0,0 0,0 0)}
 .turn{position:fixed;bottom:0;z-index:10;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer}
 .turn::before{content:"";position:absolute;inset:0;opacity:.5;background:linear-gradient(45deg,#fff 0 50%,#0e4c6d 50%,#fff 75%,#d3e2e9)}
@@ -39,52 +53,50 @@ footer{margin-top:.8em;border-top:4px double var(--ink);padding-top:.35em;text-a
 .flap.go{opacity:1}
 .turn[hidden]{display:none}.turn:focus-visible{outline:3px solid var(--sea)}
 #next{left:max(0px,calc(50% - 105mm))}#prev{right:max(0px,calc(50% - 105mm))}
-@media screen and (max-width:700px){body{padding:0}.page{padding:12px}h1{font-size:1.8em}.g4{grid-template-columns:1fr 1fr}.g3,.g2{grid-template-columns:1fr}}
+@media screen{body{line-height:1.7}}
+@media screen and (max-width:700px){body{padding:0}.page{padding:12px}h1{font-size:2em}.g4{grid-template-columns:1fr 1fr}.g3,.g2{grid-template-columns:1fr}}
 @page{size:A4;margin:0}
 @media print{
 body{background:#fff;padding:0;overflow:visible}
-.turn,.flap,.ph[data-missing]::after{display:none!important}.page{clip-path:none!important}
+.turn,.flap,.ans-btn,.ph[data-missing]::after{display:none!important}.page{clip-path:none!important}
 .book{display:block;max-width:none;perspective:none}
-.page{width:210mm;height:297mm;overflow:hidden;box-shadow:none;font-size:9.4pt;padding:7mm 8mm;line-height:1.45;display:flex;flex-direction:column}
-#p1{break-after:page}
+.page{width:210mm;min-height:297mm;box-shadow:none;font-size:9.2pt;padding:7mm 8mm;line-height:1.45;display:flex;flex-direction:column}
+#p1,#p2{break-after:page}
 footer{margin-top:auto}
+h1{font-size:2.6em}h2{font-size:1.35em;margin:.45em 0 .35em}h3{font-size:1.1em}
 .g4 .ph{aspect-ratio:4/3}.g3 .ph{aspect-ratio:8/5}.tall{aspect-ratio:2/1!important}
 }
-h1,h3,th,footer,.meta{color:var(--sea)}header,footer{border-color:var(--sea)}
-h2{background:var(--sea);border:0;border-radius:6px}
-article{border-color:var(--line);border-radius:6px;overflow:hidden}.qa{border-radius:6px;border-top-width:2px}
-@media screen{.sec h2{margin:1.3em 0 .7em}.grid{gap:.9em}article>div:last-child{padding:.55em .7em}body{line-height:1.7}}
-h1{font-size:3em}.sec h2{font-size:1.55em}.sec h3{font-size:1.22em}
-@media screen and (max-width:700px){h1{font-size:2.1em}}
-@media print{h1{font-size:2.7em}.sec h2{font-size:1.4em;margin:.45em 0 .35em}.sec h3{font-size:1.15em}}
 </style>
 </head>
 <body>
+
+<button class="ans-btn" id="ansBtn" type="button" title="عرض الإجابات">الإجابات</button>
+
 <main class="book" id="book">
 
+<!-- الصفحة الأولى -->
 <section class="page" id="p1" aria-label="الصفحة الأولى">
 <header>
 <h1>صحيفة علمية: عجائب البحار والمحيطات</h1>
 <div class="meta">
-  <span>الطالبات المشاركات: لجين صالح، ود وليد، سارة عبدالله، فلوه حسان، سما رمضان</span>
-  <span>المادة: العلوم والبيئة البحرية</span>
-  <span>التاريخ: 2026</span>
+  <span><strong>الطالبات المشاركات:</strong> لجين صالح، ود وليد، سارة عبدالله، فلوه حسان، سما رمضان</span>
+  <span><strong>مادة التفكير الناقد</strong></span>
+  <span><strong>التاريخ:</strong> 2026</span>
 </div>
 </header>
 
 <div class="sec s1">
-<h2>الكائنات البحرية الخطيرة</h2>
+<h2>1. الكائنات البحرية الخطيرة</h2>
 <div class="grid g4">
 <article><div class="ph" style="background-image:url('jellyfish.jpeg')" role="img" aria-label="قنديل البحر المكعب"></div><div><h3>قنديل البحر المكعب</h3><p>مجساته تحمل خلايا لاسعة سمها قد يوقف القلب. <b class="k">الوقاية:</b> ملابس واقية، وعند اللسع خل وإسعاف فوري.</p></div></article>
 <article><div class="ph" style="background-image:url('octopus.jpeg')" role="img" aria-label="الأخطبوط ذو الحلقات الزرقاء"></div><div><h3>الأخطبوط ذو الحلقات الزرقاء</h3><p>صغير الحجم، وعضته تنقل سماً يسبب الشلل. <b class="k">الوقاية:</b> لا تلمسيه، وحلقاته الزرقاء إنذار.</p></div></article>
 <article><div class="ph" style="background-image:url('stonefish.jpeg')" role="img" aria-label="السمكة الصخرية"></div><div><h3>السمكة الصخرية</h3><p>من أشد الأسماك سماً، وتتخفى كأنها صخرة. <b class="k">الوقاية:</b> ارتداء حذاء بحر في المياه الضحلة.</p></div></article>
 <article><div class="ph" style="background-image:url('shark.jpeg')" role="img" aria-label="القرش الأبيض الكبير"></div><div><h3>القرش الأبيض الكبير</h3><p>مفترس قوي بحاسة شم حادة، وهجومه على البشر نادر. <b class="k">الوقاية:</b> تجنب السباحة عند وجوده.</p></div></article>
 </div>
-<div class="qa"><p><b>س1: هل كل الكائنات الخطيرة كبيرة الحجم؟</b> ج: لا، فالأخطبوط ذو الحلقات الزرقاء صغير وسمه قاتل.</p><p><b>س2: ماذا نفعل إذا رأينا كائناً غريباً؟</b> ج: لا نلمسه، ونبتعد بهدوء ونخبر شخصاً بالغاً أو المنقذ.</p></div>
-
 </div>
+
 <div class="sec s2">
-<h2> لماذا يبدو البحر بألوان مختلفة؟</h2>
+<h2>2. لماذا يبدو البحر بألوان مختلفة؟</h2>
 <div class="grid g2">
 <div><p>يمتص الماء الألوان الحمراء من ضوء الشمس أكثر من الزرقاء، فيبدو البحر أزرق. ويتغير اللون بحسب العمق وما يعيش أو يعلق في الماء.</p>
 <table><tr><th>لون البحر</th><th>السبب</th></tr>
@@ -93,13 +105,12 @@ h1{font-size:3em}.sec h2{font-size:1.55em}.sec h3{font-size:1.22em}
 <tr><td><i class="dot" style="--c:#2f8f4e"></i>أخضر</td><td>كثرة العوالق النباتية</td></tr>
 <tr><td><i class="dot" style="--c:#9b7446"></i>بني</td><td>طين ورواسب</td></tr>
 <tr><td><i class="dot" style="--c:#b8432f"></i>محمر</td><td>تكاثر طحالب معينة (المد الأحمر)</td></tr></table></div>
-<div><div class="ph wide" style="background-image:url('sea-colors.jpeg')" role="img" aria-label="تدرج ألوان البحر"></div>
-<div class="qa"><p><b>س: لماذا يبدو الماء في الكأس بلا لون؟</b></p><p>ج: لأن كميته قليلة، فلا يظهر امتصاصه للضوء.</p></div></div>
+<div><div class="ph wide" style="background-image:url('sea-colors.jpeg')" role="img" aria-label="تدرج ألوان البحر"></div></div>
+</div>
 </div>
 
-</div>
 <div class="sec s3">
-<h2>أهمية النباتات البحرية</h2>
+<h2>3. أهمية النباتات البحرية</h2>
 <div class="grid g2">
 <div><ul>
 <li>تنتج العوالق النباتية والطحالب نحو نصف أكسجين الأرض.</li>
@@ -108,48 +119,111 @@ h1{font-size:3em}.sec h2{font-size:1.55em}.sec h3{font-size:1.22em}
 <li>مأوى وحضانة لصغار الأسماك.</li>
 <li>تثبت الأعشاب البحرية القاع وتقلل تآكل الشواطئ.</li>
 <li>تدخل في صناعة الأغذية والأدوية.</li>
-</ul>
-<div class="qa"><p><b>س: هل المرجان نبات؟</b> ج: لا، هو حيوان تعيش داخله طحالب تمده بالغذاء.</p><p><b>س: كيف نحمي النباتات البحرية؟</b> ج: بمنع رمي النفايات وعدم إتلاف القاع.</p></div></div>
+</ul></div>
 <div class="ph tall" style="background-image:url('coral-reef.jpeg')" role="img" aria-label="الشعاب المرجانية والنباتات البحرية"></div>
 </div>
 </div>
-<footer>إعداد الطالبات: لجين صالح • ود وليد • سارة عبدالله • فلوه حسان • سما رمضان — مشروع العلوم والبيئة البحرية 2026</footer>
+
+<footer>إعداد الطالبات: لجين صالح • ود وليد • سارة عبدالله • فلوه حسان • سما رمضان — صفحة 1 من 3</footer>
 </section>
 
+<!-- الصفحة الثانية -->
 <section class="page" id="p2" aria-label="الصفحة الثانية" inert>
 <div class="sec s2">
-<h2 style="margin-top:0"> المشكلات والظواهر البحرية</h2>
+<h2 style="margin-top:0">4. المشكلات والظواهر البحرية</h2>
 <div class="grid g3">
-<article><div class="ph" style="background-image:url('currents.jpeg')" role="img" aria-label="التقاء التيارات البحرية"></div><div><h3>التقاء التيارات البحرية</h3><p><b class="k">السبب:</b> اختلاف الحرارة والملوحة والكثافة، فيظهر خط فاصل بين المياه.</p><p><b class="k">الحل:</b> ظاهرة طبيعية؛ ندرسها ونحذر السباحة قربها.</p></div></article>
-<article><div class="ph" style="background-image:url('shipwreck.jpeg')" role="img" aria-label="حطام سفينة غارقة"></div><div><h3>حطام سفينة غارقة</h3><p><b class="k">السبب:</b> العواصف أو الاصطدام أو الأعطال.</p><p><b class="k">الحل:</b> صيانة السفن ومتابعة الطقس وإزالة المواد الضارة من الحطام.</p></div></article>
-<article><div class="ph" style="background-image:url('waves.jpeg')" role="img" aria-label="الأمواج العاتية"></div><div><h3>الأمواج العاتية</h3><p><b class="k">السبب:</b> الرياح القوية والعواصف.</p><p><b class="k">الحل:</b> الالتزام بالتحذيرات وبناء حواجز للأمواج.</p></div></article>
-<article><div class="ph" style="background-image:url('turtle.jpeg')" role="img" aria-label="سلحفاة عالقة في الشباك"></div><div><h3>سلحفاة عالقة في الشباك</h3><p><b class="k">السبب:</b> شباك الصيد المهملة والصيد العشوائي.</p><p><b class="k">الحل:</b> جمع الشباك القديمة واستخدام أدوات صيد آمنة.</p></div></article>
-<article><div class="ph" style="background-image:url('oil-spill.jpeg')" role="img" aria-label="تلوث البحر بالنفط"></div><div><h3>تلوث البحر بالنفط</h3><p><b class="k">السبب:</b> حوادث الناقلات وتسرب الآبار والأنابيب.</p><p><b class="k">الحل:</b> حواجز عائمة وشفط النفط ومراقبة صارمة.</p></div></article>
-<article><div class="ph" style="background-image:url('coral-bleaching.jpeg')" role="img" aria-label="ابيضاض الشعاب المرجانية"></div><div><h3>ابيضاض الشعاب المرجانية</h3><p><b class="k">السبب:</b> ارتفاع حرارة الماء فيفقد المرجان طحالبه.</p><p><b class="k">الحل:</b> تقليل الانبعاثات والتلوث وحماية الشعاب.</p></div></article>
+<article><div class="ph" style="background-image:url('currents.jpeg')" role="img" aria-label="التقاء التيارات البحرية"></div><div><h3>1. التقاء التيارات البحرية</h3><p><b class="k">السبب المحتمل:</b> التقاء التيارات البحرية واختلاف سرعتها.</p><p><b class="k">الحل:</b> تجنب الاقتراب منها ومراقبة التحذيرات البحرية.</p></div></article>
+<article><div class="ph" style="background-image:url('shipwreck.jpeg')" role="img" aria-label="حطام سفينة غارقة"></div><div><h3>2. حطام سفينة غارقة</h3><p><b class="k">المشكلة:</b> غرق سفينة في البحر بسبب حادث أو اصطدام أو عطل.</p><p><b class="k">الحل:</b> الالتزام بإجراءات السلامة والصيانة الدورية.</p></div></article>
+<article><div class="ph" style="background-image:url('waves.jpeg')" role="img" aria-label="الأمواج العاتية"></div><div><h3>3. الأمواج العاتية</h3><p><b class="k">المشكلة:</b> أمواج ضخمة تهدد السواحل بسبب العواصف والرياح.</p><p><b class="k">الحل:</b> الابتعاد عن الشواطئ وقت التحذيرات.</p></div></article>
+<article><div class="ph" style="background-image:url('turtle.jpeg')" role="img" aria-label="سلحفاة عالقة في الشباك"></div><div><h3>4. سلحفاة عالقة في الشباك</h3><p><b class="k">السبب:</b> التلوث البحري ومخلفات الصيد.</p><p><b class="k">الحل:</b> التخلص من الشباك بطريقة آمنة وعدم رمي النفايات.</p></div></article>
+<article><div class="ph" style="background-image:url('oil-spill.jpeg')" role="img" aria-label="تلوث البحر بالنفط"></div><div><h3>5. تلوث البحر بالنفط</h3><p><b class="k">المشكلة:</b> تسرب النفط للبحر بسبب حادث أو تسرب من ناقلة.</p><p><b class="k">الحل:</b> احتواء التسرب وتنظيف المياه ومنع تكراره.</p></div></article>
+<article><div class="ph" style="background-image:url('coral-bleaching.jpeg')" role="img" aria-label="ابيضاض الشعاب المرجانية"></div><div><h3>6. ابيضاض الشعاب المرجانية</h3><p><b class="k">المشكلة:</b> فقدان الشعاب لألوانها بسبب ارتفاع حرارة المياه.</p><p><b class="k">الحل:</b> الحد من التلوث وحماية البيئة البحرية.</p></div></article>
+</div>
 </div>
 
-</div>
 <div class="sec s1">
-<h2>حوادث بحرية تاريخية وتحليل الصور</h2>
-<div class="grid g2">
-<article><div class="ph wide" style="background-image:url('costa-concordia.jpeg')" role="img" aria-label="سفينة كوستا كونكورديا"></div><div><h3>حادثة سفينة كوستا كونكورديا</h3><p><b>13 يناير 2012</b></p><p>اقتربت السفينة كثيراً من جزيرة جيليو الإيطالية فاصطدمت بالصخور ومالت على جانبها، وتوفي 32 شخصاً.</p><p><b class="k">الدرس:</b> الالتزام بمسار الملاحة وسرعة الإخلاء.</p></div></article>
-<article><div class="ph wide" style="background-image:url('tsunami.jpeg')" role="img" aria-label="تسونامي يضرب منطقة ساحلية"></div><div><h3>زلزال وتسونامي لشبونة</h3><p><b>1 نوفمبر 1755</b></p><p>ضرب زلزال عنيف العاصمة البرتغالية، تبعته أمواج تسونامي وحرائق دمرت معظم المدينة وقتلت عشرات الآلاف.</p><p><b class="k">الدرس:</b> أهمية الإنذار المبكر والتوجه للمرتفعات.</p><p><small>الصورة توضيحية لتسونامي.</small></p></div></article>
+<h2>5. حوادث بحرية تاريخية</h2>
+<div class="grid g3">
+<article><div class="ph wide" style="background-image:url('titanic-1912.jpeg')" role="img" aria-label="سفينة تايتانيك"></div><div><h3>حادثة سفينة تايتانيك (Titanic)</h3><p><b>الاثنين 15 أبريل 1912 — المحيط الأطلسي الشمالي</b></p><p><b class="k">السبب:</b> اصطدمت السفينة بجبل جليدي وغرقت في رحلتها الأولى.</p></div></article>
+<article><div class="ph wide" style="background-image:url('krakatoa-1883.jpeg')" role="img" aria-label="انفجار بركان كراكاتوا"></div><div><h3>انفجار بركان كراكاتوا</h3><p><b>الاثنين 27 أغسطس 1883 — إندونيسيا</b></p><p><b class="k">السبب:</b> ثار البركان بقوة وتسبب في أمواج تسونامي ضخمة.</p></div></article>
+<article><div class="ph wide" style="background-image:url('lisbon-1755.jpeg')" role="img" aria-label="زلزال وتسونامي لشبونة"></div><div><h3>زلزال وتسونامي لشبونة</h3><p><b>السبت 1 نوفمبر 1755 — البرتغال</b></p><p><b class="k">السبب:</b> زلزال قوي في المحيط الأطلسي تسبب في تسونامي وأضرار ساحلية كبيرة.</p></div></article>
 </div>
-<div class="qa"><h3>أسئلة لتحليل أي صورة بحرية</h3>
-<div class="grid g2"><ul><li>ماذا ترين في الصورة؟</li><li>أين ومتى يمكن أن يحدث هذا المشهد؟</li><li>هل سببه طبيعي أم بشري؟</li></ul><ul><li>ما الكائنات أو الأشخاص المتأثرون؟</li><li>ما الحل أو طريقة الوقاية؟</li><li>ما العنوان الذي تقترحينه للصورة؟</li></ul></div></div>
 </div>
-<footer>إعداد الطالبات: لجين صالح • ود وليد • سارة عبدالله • فلوه حسان • سما رمضان — مشروع العلوم والبيئة البحرية 2026</footer>
+
+<footer>إعداد الطالبات: لجين صالح • ود وليد • سارة عبدالله • فلوه حسان • سما رمضان — صفحة 2 من 3</footer>
 </section>
+
+<!-- الصفحة الثالثة: جميع الأسئلة والأنشطة -->
+<section class="page" id="p3" aria-label="الصفحة الثالثة" inert>
+<div class="sec s1">
+<h2 style="margin-top:0">6. أسئلة الفهم والاستيعاب</h2>
+<div class="qa">
+<ol>
+  <li><b>هل كل الكائنات البحرية الخطيرة كبيرة الحجم؟</b><span class="ans">ج: لا، فالأخطبوط ذو الحلقات الزرقاء صغير وسمه قاتل.</span></li>
+  <li><b>ماذا نفعل إذا رأينا كائناً بحرياً غريباً؟</b><span class="ans">ج: لا نلمسه، ونبتعد بهدوء ونخبر شخصاً بالغاً أو المنقذ.</span></li>
+  <li><b>لماذا يبدو الماء في الكأس بلا لون؟</b><span class="ans">ج: لأن كميته قليلة، فلا يظهر امتصاصه للضوء.</span></li>
+  <li><b>هل المرجان نبات؟</b><span class="ans">ج: لا، هو حيوان تعيش داخله طحالب تمده بالغذاء.</span></li>
+  <li><b>كيف نحمي النباتات البحرية؟</b><span class="ans">ج: بمنع رمي النفايات وعدم إتلاف القاع.</span></li>
+</ol>
+</div>
+</div>
+
+<div class="sec s3">
+<h2>7. نشاط: حلّلي الصور واكتشفي الحقيقة</h2>
+<div class="grid g2">
+<article><div class="ph poster contain" style="background-image:url('activity-problems.jpeg')" role="img" aria-label="حلل الصورة واكتشف الحقيقة"></div><div><h3>لوحة 1: حلّل الصورة واكتشف الحقيقة</h3><p>تأملي الصور المرقمة (1–6) وطبّقي أسئلة التحليل أدناه.</p></div></article>
+<article><div class="ph poster contain" style="background-image:url('activity-incidents.jpeg')" role="img" aria-label="حلل الصور واكتشف ما حدث"></div><div><h3>لوحة 2: حلّل الصور واكتشف ما حدث؟</h3><p>ما هي الحوادث البحرية في كل صورة (1–4)؟ ولماذا حدثت؟</p></div></article>
+</div>
+
+<div class="qa">
+<h3>أسئلة تطرحها الطالبة عند تحليل كل صورة:</h3>
+<ol start="6">
+  <li><b>ماذا ألاحظ في الصورة؟</b></li>
+  <li><b>ما المشكلة التي تظهر؟</b></li>
+  <li><b>ما الأسباب المحتملة؟</b></li>
+  <li><b>ما الأدلة التي تدعم تحليلي؟</b></li>
+  <li><b>ما الحلول التي أقترحها؟</b></li>
+</ol>
+<div class="ans-block">
+  <b>إجابات نشاط اللوحتين (للمعلمة / العرض):</b><br>
+  • <b>لوحة 1:</b> (1) دوامة والتقاء تيارات بحرية، (2) حطام سفينة غارقة، (3) أمواج عاتية، (4) سلحفاة عالقة في شباك، (5) تسرب نفطي، (6) ابيضاض الشعاب المرجانية.<br>
+  • <b>لوحة 2:</b> (1) تسونامي يضرب ساحلاً (زلزال بحري)، (2) حريق في ناقلة بحرية (عطل أو اشتعال وقود)، (3) غواصة بحرية، (4) جبل جليدي (سبب حوادث اصطدام السفن مثل تايتانيك).
+</div>
+</div>
+</div>
+
+<footer>إعداد الطالبات: لجين صالح • ود وليد • سارة عبدالله • فلوه حسان • سما رمضان — صفحة 3 من 3</footer>
+</section>
+
 </main>
 
 <button class="turn" id="next" type="button" aria-label="الصفحة التالية"></button>
 <button class="turn" id="prev" type="button" aria-label="الصفحة السابقة" hidden></button>
 <script>
-const book=document.getElementById('book'),pages=[p1,p2],btns=[next,prev];
+const book=document.getElementById('book'),pages=[p1,p2,p3],ansBtn=document.getElementById('ansBtn');
 const flap=document.createElement('div');flap.className='flap';flap.innerHTML='<div></div>';book.append(flap);
 const fold=flap.firstChild,SMALL=48,PEEK=200;
-let cur=0,c=0,B=0,raf,busy=false;
-// فحص توفر صور الخلفية دون إضافة وسم img في DOM
+let cur=0,dir=1,c=0,B=0,raf,busy=false,unlocked=false;
+
+// زر عرض وإخفاء الإجابات بالرمز
+ansBtn.onclick=(e)=>{
+  e.stopPropagation();
+  if(document.body.classList.contains('show-answers')){
+    document.body.classList.remove('show-answers');
+    ansBtn.textContent='الإجابات';
+    return;
+  }
+  if(!unlocked){
+    const code=prompt('أدخل الرمز لعرض الإجابات:');
+    if(code===null)return;
+    if(code.trim()!=='su225nm'){alert('الرمز غير صحيح');return;}
+    unlocked=true;
+  }
+  document.body.classList.add('show-answers');
+  ansBtn.textContent='إخفاء الإجابات';
+};
+
+// فحص توفر صور الخلفية
 document.querySelectorAll('.ph').forEach(el=>{
   const m=(el.style.backgroundImage||'').match(/url\(["']?([^"')]+)["']?\)/);
   if(!m)return;
@@ -159,23 +233,31 @@ document.querySelectorAll('.ph').forEach(el=>{
   probe.onerror=()=>{el.dataset.missing='1';};
   probe.src=m[1];
 });
-// keeps the part of a polygon where f >= 0
+
 function cut(pts,f){const out=[];pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length],a=f(p),b=f(q);
   if(a>=0)out.push(p);if(a*b<0){const t=a/(a-b);out.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]);}});return out;}
-// where the corner button sits, measured on the page itself
-function measure(){B=Math.min(book.offsetHeight,btns[cur].getBoundingClientRect().bottom-book.getBoundingClientRect().top);}
+function prepUnder(d){
+  const target=cur+d;
+  pages.forEach((p,i)=>p.classList.toggle('under',i===target));
+}
+function measure(d){
+  const btn=d<0?prev:next;
+  B=Math.min(book.offsetHeight,btn.getBoundingClientRect().bottom-book.getBoundingClientRect().top);
+}
 function draw(){
-  btns[cur].classList.toggle('peeking',c>0);
+  const isPrev=dir<0,btn=isPrev?prev:next;
+  next.classList.toggle('peeking',!isPrev&&c>0);
+  prev.classList.toggle('peeking',isPrev&&c>0);
   if(c<=0){pages[cur].style.clipPath='';fold.style.clipPath='polygon(0 0,0 0,0 0)';return;}
   const W=book.offsetWidth,H=book.offsetHeight,k=c+H-B;
   const rect=[[0,0],[W,0],[W,H],[0,H]];
-  const css=a=>a.length?'polygon('+a.map(([x,u])=>(cur?W-x:x)+'px '+(H-u)+'px').join(',')+')':'polygon(0 0,0 0,0 0)';
+  const css=a=>a.length?'polygon('+a.map(([x,u])=>(isPrev?W-x:x)+'px '+(H-u)+'px').join(',')+')':'polygon(0 0,0 0,0 0)';
   pages[cur].style.clipPath=css(cut(rect,p=>p[0]+p[1]-k));
   let back=cut(rect,p=>k-p[0]-p[1]).map(([x,u])=>[k-u,k-x]);
   [p=>p[0],p=>W-p[0],p=>p[1],p=>H-p[1]].forEach(f=>back=cut(back,f));
   fold.style.clipPath=css(back);
   const d=k/Math.SQRT2;
-  fold.style.background=`linear-gradient(${cur?315:45}deg,#0e4c6d ${d}px,#fff ${d+22}px,#d3e2e9 ${d+Math.max(65,c*.6)}px)`;
+  fold.style.background=`linear-gradient(${isPrev?315:45}deg,#0e4c6d ${d}px,#fff ${d+22}px,#d3e2e9 ${d+Math.max(65,c*.6)}px)`;
 }
 function tween(to,ms,done){
   cancelAnimationFrame(raf);
@@ -185,18 +267,30 @@ function tween(to,ms,done){
     c=from+(to-from)*e;draw();if(n<1)raf=requestAnimationFrame(step);else if(done)done();})(t0);
 }
 function reset(){cancelAnimationFrame(raf);c=0;draw();}
-function show(){pages.forEach((p,i)=>{p.classList.toggle('top',i===cur);p.inert=i!==cur;p.style.clipPath='';btns[i].hidden=i!==cur;btns[i].classList.remove('peeking');});reset();}
-function turn(){
-  if(busy)return;busy=true;measure();c=Math.max(c,SMALL);flap.classList.add('go');
-  tween(book.offsetWidth+B+10,1200,()=>{cur=1-cur;busy=false;flap.classList.remove('go');show();book.scrollIntoView();});
+function show(){
+  pages.forEach((p,i)=>{
+    p.classList.toggle('top',i===cur);
+    p.classList.remove('under');
+    p.inert=i!==cur;
+    p.style.clipPath='';
+  });
+  next.hidden=cur>=pages.length-1;
+  prev.hidden=cur<=0;
+  next.classList.remove('peeking');
+  prev.classList.remove('peeking');
+  reset();
 }
-btns.forEach(b=>{
-  b.onclick=turn;
-  b.onmouseenter=()=>{if(busy)return;measure();c=Math.max(c,SMALL);tween(PEEK,350)};
-  b.onmouseleave=()=>{if(!busy)tween(SMALL,300,reset)};
-});
-book.onclick=()=>{if(!String(getSelection()))turn()};
-// any scroll (window or inner container) closes the peek
+function turn(d){
+  if(busy||cur+d<0||cur+d>=pages.length)return;
+  busy=true;dir=d;prepUnder(dir);measure(dir);c=Math.max(c,SMALL);flap.classList.add('go');
+  tween(book.offsetWidth+B+10,1200,()=>{cur+=dir;busy=false;flap.classList.remove('go');show();book.scrollIntoView();});
+}
+next.onclick=()=>turn(1);
+prev.onclick=()=>turn(-1);
+next.onmouseenter=()=>{if(busy||cur>=pages.length-1)return;dir=1;prepUnder(1);measure(1);c=Math.max(c,SMALL);tween(PEEK,350)};
+prev.onmouseenter=()=>{if(busy||cur<=0)return;dir=-1;prepUnder(-1);measure(-1);c=Math.max(c,SMALL);tween(PEEK,350)};
+[next,prev].forEach(b=>{b.onmouseleave=()=>{if(!busy)tween(SMALL,300,reset)};});
+book.onclick=()=>{if(!String(getSelection()))turn(cur<pages.length-1?1:-1)};
 const close=()=>{if(!busy&&c)reset()};
 addEventListener('scroll',close,{capture:true,passive:true});addEventListener('resize',close);
 show();
