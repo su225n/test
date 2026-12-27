@@ -19,7 +19,8 @@ h3{font-size:1.05em;color:var(--sea);line-height:1.35}
 .grid{display:grid;gap:.6em}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr;align-items:start}
 article{border:1px solid var(--line);background:#fff;break-inside:avoid}
 article>div:last-child{padding:.35em .55em}
-.ph{width:100%;aspect-ratio:4/3;background-color:#bcdde2;background-position:center;background-size:cover;background-repeat:no-repeat}
+.ph{width:100%;aspect-ratio:4/3;background-color:#bcdde2;background-position:center;background-size:cover;background-repeat:no-repeat;position:relative}
+.ph[data-missing]::after{content:"مفقود: " attr(data-src);position:absolute;inset:auto 6px 6px 6px;background:rgba(14,76,109,.88);color:#fff;font-size:11px;padding:3px 6px;border-radius:4px;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wide{aspect-ratio:16/9}
 article p{font-size:.93em}
 b.k{color:var(--coral)}
@@ -42,7 +43,7 @@ footer{margin-top:.8em;border-top:4px double var(--ink);padding-top:.35em;text-a
 @page{size:A4;margin:0}
 @media print{
 body{background:#fff;padding:0;overflow:visible}
-.turn,.flap{display:none!important}.page{clip-path:none!important}
+.turn,.flap,.ph[data-missing]::after{display:none!important}.page{clip-path:none!important}
 .book{display:block;max-width:none;perspective:none}
 .page{width:210mm;height:297mm;overflow:hidden;box-shadow:none;font-size:9.4pt;padding:7mm 8mm;line-height:1.45;display:flex;flex-direction:column}
 #p1{break-after:page}
@@ -70,10 +71,10 @@ h1{font-size:3em}.sec h2{font-size:1.55em}.sec h3{font-size:1.22em}
 <div class="sec s1">
 <h2>الكائنات البحرية الخطيرة</h2>
 <div class="grid g4">
-<article><div class="ph" style="background-image:url('images/jellyfish.jpeg')" role="img" aria-label="قنديل البحر المكعب"></div><div><h3>قنديل البحر المكعب</h3><p>مجساته تحمل خلايا لاسعة سمها قد يوقف القلب. <b class="k">الوقاية:</b> ملابس واقية، وعند اللسع خل وإسعاف فوري.</p></div></article>
-<article><div class="ph" style="background-image:url('images/octopus.jpeg')" role="img" aria-label="الأخطبوط ذو الحلقات الزرقاء"></div><div><h3>الأخطبوط ذو الحلقات الزرقاء</h3><p>صغير الحجم، وعضته تنقل سماً يسبب الشلل. <b class="k">الوقاية:</b> لا تلمسيه، وحلقاته الزرقاء إنذار.</p></div></article>
-<article><div class="ph" style="background-image:url('images/stonefish.jpeg')" role="img" aria-label="السمكة الصخرية"></div><div><h3>السمكة الصخرية</h3><p>من أشد الأسماك سماً، وتتخفى كأنها صخرة. <b class="k">الوقاية:</b> ارتداء حذاء بحر في المياه الضحلة.</p></div></article>
-<article><div class="ph" style="background-image:url('images/shark.jpeg')" role="img" aria-label="القرش الأبيض الكبير"></div><div><h3>القرش الأبيض الكبير</h3><p>مفترس قوي بحاسة شم حادة، وهجومه على البشر نادر. <b class="k">الوقاية:</b> تجنب السباحة عند وجوده.</p></div></article>
+<article><div class="ph" style="background-image:url('jellyfish.jpeg')" role="img" aria-label="قنديل البحر المكعب"></div><div><h3>قنديل البحر المكعب</h3><p>مجساته تحمل خلايا لاسعة سمها قد يوقف القلب. <b class="k">الوقاية:</b> ملابس واقية، وعند اللسع خل وإسعاف فوري.</p></div></article>
+<article><div class="ph" style="background-image:url('octopus.jpeg')" role="img" aria-label="الأخطبوط ذو الحلقات الزرقاء"></div><div><h3>الأخطبوط ذو الحلقات الزرقاء</h3><p>صغير الحجم، وعضته تنقل سماً يسبب الشلل. <b class="k">الوقاية:</b> لا تلمسيه، وحلقاته الزرقاء إنذار.</p></div></article>
+<article><div class="ph" style="background-image:url('stonefish.jpeg')" role="img" aria-label="السمكة الصخرية"></div><div><h3>السمكة الصخرية</h3><p>من أشد الأسماك سماً، وتتخفى كأنها صخرة. <b class="k">الوقاية:</b> ارتداء حذاء بحر في المياه الضحلة.</p></div></article>
+<article><div class="ph" style="background-image:url('shark.jpeg')" role="img" aria-label="القرش الأبيض الكبير"></div><div><h3>القرش الأبيض الكبير</h3><p>مفترس قوي بحاسة شم حادة، وهجومه على البشر نادر. <b class="k">الوقاية:</b> تجنب السباحة عند وجوده.</p></div></article>
 </div>
 <div class="qa"><p><b>س1: هل كل الكائنات الخطيرة كبيرة الحجم؟</b> ج: لا، فالأخطبوط ذو الحلقات الزرقاء صغير وسمه قاتل.</p><p><b>س2: ماذا نفعل إذا رأينا كائناً غريباً؟</b> ج: لا نلمسه، ونبتعد بهدوء ونخبر شخصاً بالغاً أو المنقذ.</p></div>
 
@@ -88,7 +89,7 @@ h1{font-size:3em}.sec h2{font-size:1.55em}.sec h3{font-size:1.22em}
 <tr><td><i class="dot" style="--c:#2f8f4e"></i>أخضر</td><td>كثرة العوالق النباتية</td></tr>
 <tr><td><i class="dot" style="--c:#9b7446"></i>بني</td><td>طين ورواسب</td></tr>
 <tr><td><i class="dot" style="--c:#b8432f"></i>محمر</td><td>تكاثر طحالب معينة (المد الأحمر)</td></tr></table></div>
-<div><div class="ph wide" style="background-image:url('images/sea-colors.jpeg')" role="img" aria-label="تدرج ألوان البحر"></div>
+<div><div class="ph wide" style="background-image:url('sea-colors.jpeg')" role="img" aria-label="تدرج ألوان البحر"></div>
 <div class="qa"><p><b>س: لماذا يبدو الماء في الكأس بلا لون؟</b></p><p>ج: لأن كميته قليلة، فلا يظهر امتصاصه للضوء.</p></div></div>
 </div>
 
@@ -105,7 +106,7 @@ h1{font-size:3em}.sec h2{font-size:1.55em}.sec h3{font-size:1.22em}
 <li>تدخل في صناعة الأغذية والأدوية.</li>
 </ul>
 <div class="qa"><p><b>س: هل المرجان نبات؟</b> ج: لا، هو حيوان تعيش داخله طحالب تمده بالغذاء.</p><p><b>س: كيف نحمي النباتات البحرية؟</b> ج: بمنع رمي النفايات وعدم إتلاف القاع.</p></div></div>
-<div class="ph tall" style="background-image:url('images/coral-reef.jpeg')" role="img" aria-label="الشعاب المرجانية والنباتات البحرية"></div>
+<div class="ph tall" style="background-image:url('coral-reef.jpeg')" role="img" aria-label="الشعاب المرجانية والنباتات البحرية"></div>
 </div>
 </div>
 <footer>إعداد الطالبات: ود وليد • سارة عبدالله • فلوه حسان • سما رمضان — مشروع العلوم والبيئة البحرية 2026</footer>
@@ -115,20 +116,20 @@ h1{font-size:3em}.sec h2{font-size:1.55em}.sec h3{font-size:1.22em}
 <div class="sec s2">
 <h2 style="margin-top:0">فقرة سما: المشكلات والظواهر البحرية</h2>
 <div class="grid g3">
-<article><div class="ph" style="background-image:url('images/currents.jpeg')" role="img" aria-label="التقاء التيارات البحرية"></div><div><h3>التقاء التيارات البحرية</h3><p><b class="k">السبب:</b> اختلاف الحرارة والملوحة والكثافة، فيظهر خط فاصل بين المياه.</p><p><b class="k">الحل:</b> ظاهرة طبيعية؛ ندرسها ونحذر السباحة قربها.</p></div></article>
-<article><div class="ph" style="background-image:url('images/shipwreck.jpeg')" role="img" aria-label="حطام سفينة غارقة"></div><div><h3>حطام سفينة غارقة</h3><p><b class="k">السبب:</b> العواصف أو الاصطدام أو الأعطال.</p><p><b class="k">الحل:</b> صيانة السفن ومتابعة الطقس وإزالة المواد الضارة من الحطام.</p></div></article>
-<article><div class="ph" style="background-image:url('images/waves.jpeg')" role="img" aria-label="الأمواج العاتية"></div><div><h3>الأمواج العاتية</h3><p><b class="k">السبب:</b> الرياح القوية والعواصف.</p><p><b class="k">الحل:</b> الالتزام بالتحذيرات وبناء حواجز للأمواج.</p></div></article>
-<article><div class="ph" style="background-image:url('images/turtle.jpeg')" role="img" aria-label="سلحفاة عالقة في الشباك"></div><div><h3>سلحفاة عالقة في الشباك</h3><p><b class="k">السبب:</b> شباك الصيد المهملة والصيد العشوائي.</p><p><b class="k">الحل:</b> جمع الشباك القديمة واستخدام أدوات صيد آمنة.</p></div></article>
-<article><div class="ph" style="background-image:url('images/oil-spill.jpeg')" role="img" aria-label="تلوث البحر بالنفط"></div><div><h3>تلوث البحر بالنفط</h3><p><b class="k">السبب:</b> حوادث الناقلات وتسرب الآبار والأنابيب.</p><p><b class="k">الحل:</b> حواجز عائمة وشفط النفط ومراقبة صارمة.</p></div></article>
-<article><div class="ph" style="background-image:url('images/coral-bleaching.jpeg')" role="img" aria-label="ابيضاض الشعاب المرجانية"></div><div><h3>ابيضاض الشعاب المرجانية</h3><p><b class="k">السبب:</b> ارتفاع حرارة الماء فيفقد المرجان طحالبه.</p><p><b class="k">الحل:</b> تقليل الانبعاثات والتلوث وحماية الشعاب.</p></div></article>
+<article><div class="ph" style="background-image:url('currents.jpeg')" role="img" aria-label="التقاء التيارات البحرية"></div><div><h3>التقاء التيارات البحرية</h3><p><b class="k">السبب:</b> اختلاف الحرارة والملوحة والكثافة، فيظهر خط فاصل بين المياه.</p><p><b class="k">الحل:</b> ظاهرة طبيعية؛ ندرسها ونحذر السباحة قربها.</p></div></article>
+<article><div class="ph" style="background-image:url('shipwreck.jpeg')" role="img" aria-label="حطام سفينة غارقة"></div><div><h3>حطام سفينة غارقة</h3><p><b class="k">السبب:</b> العواصف أو الاصطدام أو الأعطال.</p><p><b class="k">الحل:</b> صيانة السفن ومتابعة الطقس وإزالة المواد الضارة من الحطام.</p></div></article>
+<article><div class="ph" style="background-image:url('waves.jpeg')" role="img" aria-label="الأمواج العاتية"></div><div><h3>الأمواج العاتية</h3><p><b class="k">السبب:</b> الرياح القوية والعواصف.</p><p><b class="k">الحل:</b> الالتزام بالتحذيرات وبناء حواجز للأمواج.</p></div></article>
+<article><div class="ph" style="background-image:url('turtle.jpeg')" role="img" aria-label="سلحفاة عالقة في الشباك"></div><div><h3>سلحفاة عالقة في الشباك</h3><p><b class="k">السبب:</b> شباك الصيد المهملة والصيد العشوائي.</p><p><b class="k">الحل:</b> جمع الشباك القديمة واستخدام أدوات صيد آمنة.</p></div></article>
+<article><div class="ph" style="background-image:url('oil-spill.jpeg')" role="img" aria-label="تلوث البحر بالنفط"></div><div><h3>تلوث البحر بالنفط</h3><p><b class="k">السبب:</b> حوادث الناقلات وتسرب الآبار والأنابيب.</p><p><b class="k">الحل:</b> حواجز عائمة وشفط النفط ومراقبة صارمة.</p></div></article>
+<article><div class="ph" style="background-image:url('coral-bleaching.jpeg')" role="img" aria-label="ابيضاض الشعاب المرجانية"></div><div><h3>ابيضاض الشعاب المرجانية</h3><p><b class="k">السبب:</b> ارتفاع حرارة الماء فيفقد المرجان طحالبه.</p><p><b class="k">الحل:</b> تقليل الانبعاثات والتلوث وحماية الشعاب.</p></div></article>
 </div>
 
 </div>
 <div class="sec s1">
 <h2>حوادث بحرية تاريخية وتحليل الصور</h2>
 <div class="grid g2">
-<article><div class="ph wide" style="background-image:url('images/costa-concordia.jpeg')" role="img" aria-label="سفينة كوستا كونكورديا"></div><div><h3>حادثة سفينة كوستا كونكورديا</h3><p><b>13 يناير 2012</b></p><p>اقتربت السفينة كثيراً من جزيرة جيليو الإيطالية فاصطدمت بالصخور ومالت على جانبها، وتوفي 32 شخصاً.</p><p><b class="k">الدرس:</b> الالتزام بمسار الملاحة وسرعة الإخلاء.</p></div></article>
-<article><div class="ph wide" style="background-image:url('images/tsunami.jpeg')" role="img" aria-label="تسونامي يضرب منطقة ساحلية"></div><div><h3>زلزال وتسونامي لشبونة</h3><p><b>1 نوفمبر 1755</b></p><p>ضرب زلزال عنيف العاصمة البرتغالية، تبعته أمواج تسونامي وحرائق دمرت معظم المدينة وقتلت عشرات الآلاف.</p><p><b class="k">الدرس:</b> أهمية الإنذار المبكر والتوجه للمرتفعات.</p><p><small>الصورة توضيحية لتسونامي.</small></p></div></article>
+<article><div class="ph wide" style="background-image:url('costa-concordia.jpeg')" role="img" aria-label="سفينة كوستا كونكورديا"></div><div><h3>حادثة سفينة كوستا كونكورديا</h3><p><b>13 يناير 2012</b></p><p>اقتربت السفينة كثيراً من جزيرة جيليو الإيطالية فاصطدمت بالصخور ومالت على جانبها، وتوفي 32 شخصاً.</p><p><b class="k">الدرس:</b> الالتزام بمسار الملاحة وسرعة الإخلاء.</p></div></article>
+<article><div class="ph wide" style="background-image:url('tsunami.jpeg')" role="img" aria-label="تسونامي يضرب منطقة ساحلية"></div><div><h3>زلزال وتسونامي لشبونة</h3><p><b>1 نوفمبر 1755</b></p><p>ضرب زلزال عنيف العاصمة البرتغالية، تبعته أمواج تسونامي وحرائق دمرت معظم المدينة وقتلت عشرات الآلاف.</p><p><b class="k">الدرس:</b> أهمية الإنذار المبكر والتوجه للمرتفعات.</p><p><small>الصورة توضيحية لتسونامي.</small></p></div></article>
 </div>
 <div class="qa"><h3>أسئلة لتحليل أي صورة بحرية</h3>
 <div class="grid g2"><ul><li>ماذا ترين في الصورة؟</li><li>أين ومتى يمكن أن يحدث هذا المشهد؟</li><li>هل سببه طبيعي أم بشري؟</li></ul><ul><li>ما الكائنات أو الأشخاص المتأثرون؟</li><li>ما الحل أو طريقة الوقاية؟</li><li>ما العنوان الذي تقترحينه للصورة؟</li></ul></div></div>
@@ -144,6 +145,16 @@ const book=document.getElementById('book'),pages=[p1,p2],btns=[next,prev];
 const flap=document.createElement('div');flap.className='flap';flap.innerHTML='<div></div>';book.append(flap);
 const fold=flap.firstChild,SMALL=48,PEEK=200;
 let cur=0,c=0,B=0,raf,busy=false;
+// فحص توفر صور الخلفية دون إضافة وسم img في DOM
+document.querySelectorAll('.ph').forEach(el=>{
+  const m=(el.style.backgroundImage||'').match(/url\(["']?([^"')]+)["']?\)/);
+  if(!m)return;
+  el.dataset.src=m[1];
+  const probe=new Image();
+  probe.onload=()=>delete el.dataset.missing;
+  probe.onerror=()=>{el.dataset.missing='1';};
+  probe.src=m[1];
+});
 // keeps the part of a polygon where f >= 0
 function cut(pts,f){const out=[];pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length],a=f(p),b=f(q);
   if(a>=0)out.push(p);if(a*b<0){const t=a/(a-b);out.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]);}});return out;}
