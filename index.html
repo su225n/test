@@ -1,574 +1,190 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صحيفة علمية: عجائب البحار والمحيطات</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --primary: #0c4a6e;
-      --secondary: #0284c7;
-      --accent: #0f766e;
-      --bg-desk: #dbeafe;
-      --card-bg: #ffffff;
-      --border: #cbd5e1;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Tajawal', sans-serif;
-    }
-
-    body {
-      background: radial-gradient(circle at top, #e0f2fe 0%, #cbd5e1 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 20px 12px 30px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1.5;
-    }
-
-    .scene {
-      width: 100%;
-      max-width: 980px;
-      perspective: 2200px;
-      position: relative;
-    }
-
-    .book {
-      position: relative;
-      width: 100%;
-      min-height: 760px;
-      transform-style: preserve-3d;
-    }
-
-    .sheet {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      min-height: 760px;
-      background: var(--card-bg);
-      border-radius: 10px;
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.16);
-      border-top: 8px solid var(--primary);
-      padding: 18px 22px 58px;
-      transform-origin: right center;
-      transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1), box-shadow 0.4s ease;
-      overflow: hidden;
-    }
-
-    /* الصفحة الأولى فوق الثانية */
-    #page1 {
-      z-index: 2;
-      backface-visibility: hidden;
-    }
-
-    /* الصفحة الثانية تحت الأولى */
-    #page2 {
-      z-index: 1;
-      transform-origin: right center;
-      transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.4s ease;
-    }
-
-    /* تأثير "شد نصف الصفحة" عند تمرير الفأرة على سهم التقليب */
-    .book.peek-next #page1 {
-      transform: rotateY(22deg) skewY(-1deg);
-      box-shadow: -22px 18px 40px rgba(15, 23, 42, 0.25);
-    }
-
-    /* عند الانتقال للصفحة الثانية */
-    .book.flipped #page1 {
-      transform: rotateY(175deg);
-      pointer-events: none;
-    }
-
-    .book.flipped #page2 {
-      z-index: 3;
-    }
-
-    /* تأثير "شد الصفحة" عند تمرير الفأرة على سهم الرجوع */
-    .book.peek-prev #page2 {
-      transform: rotateY(-18deg) skewY(1deg);
-      box-shadow: 22px 18px 40px rgba(15, 23, 42, 0.25);
-    }
-
-    .header {
-      text-align: center;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
-    .header h1 {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 2px;
-    }
-
-    .header p.subtitle {
-      font-size: 13.5px;
-      color: var(--secondary);
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 8px;
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 12px;
-      text-align: right;
-    }
-
-    .meta-grid strong { color: var(--primary); }
-
-    .section { margin-bottom: 12px; }
-
-    .section-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--primary);
-      background: #e0f2fe;
-      border-right: 4px solid var(--secondary);
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    /* صناديق الصور بدون وسم img */
-    .img-slot {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      margin-top: 6px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      background-color: #f8fafc;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: cover;
-    }
-
-    .img-slot.tall { aspect-ratio: 16 / 9; }
-
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
-    .card {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 8px;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card h3 {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .card p {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .badge-num {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      text-align: center;
-      line-height: 18px;
-      font-size: 10.5px;
-      font-weight: 700;
-      margin-left: 4px;
-    }
-
-    .qa-box {
-      margin-top: 8px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-right: 3px solid var(--accent);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 11.2px;
-    }
-
-    .qa-box strong { color: var(--accent); }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11px;
-      margin-top: 6px;
-    }
-
-    th, td {
-      border: 1px solid #cbd5e1;
-      padding: 4px 6px;
-      text-align: right;
-    }
-
-    th { background: var(--primary); color: #ffffff; font-weight: 700; }
-    tr:nth-child(even) td { background: #f8fafc; }
-
-    ul.clean-list {
-      list-style: none;
-      font-size: 11.2px;
-      color: var(--text-muted);
-    }
-
-    ul.clean-list li {
-      margin-bottom: 4px;
-      padding-right: 12px;
-      position: relative;
-    }
-
-    ul.clean-list li::before {
-      content: "•";
-      color: var(--secondary);
-      font-weight: bold;
-      position: absolute;
-      right: 0;
-    }
-
-    .footer-note {
-      margin-top: 10px;
-      padding-top: 6px;
-      border-top: 1px dashed #cbd5e1;
-      font-size: 11px;
-      color: #64748b;
-      text-align: center;
-    }
-
-    /* أسهم تقليب الصفحات */
-    .page-turn-btn {
-      position: absolute;
-      bottom: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #ffffff;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(12, 74, 110, 0.25);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .page-turn-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 10px 22px rgba(12, 74, 110, 0.32);
-    }
-
-    .btn-next { left: 20px; }
-    .btn-prev { right: 20px; }
-
-    .page-indicator {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-      background: #e0f2fe;
-      padding: 3px 12px;
-      border-radius: 999px;
-    }
-
-    @media (max-width: 820px) {
-      .sheet { position: relative; min-height: auto; margin-bottom: 16px; }
-      #page2 { display: none; }
-      .book.flipped #page1 { display: none; transform: none; }
-      .book.flipped #page2 { display: block; transform: none; }
-      .grid-4, .grid-3, .grid-2, .meta-grid { grid-template-columns: 1fr; }
-    }
-
-    @media print {
-      @page { size: A4 portrait; margin: 6mm; }
-      body { background: #fff; padding: 0; }
-      .book { min-height: auto; }
-      .sheet {
-        position: relative !important;
-        transform: none !important;
-        box-shadow: none;
-        border-radius: 0;
-        page-break-after: always;
-        min-height: auto;
-        padding: 8mm;
-      }
-      .page-turn-btn, .page-indicator { display: none !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صحيفة علمية: عجائب البحار والمحيطات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d3440;--sea:#0e4c6d;--foam:#eef5f8;--paper:#fff;--coral:#0e4c6d;--line:#d3e2e9}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Tajawal,Tahoma,sans-serif;background:#fff;color:var(--ink);padding:0;line-height:1.55;overflow-x:hidden}
+.book{display:grid;max-width:210mm;margin:auto;perspective:2600px;perspective-origin:50% 350px}
+.page{grid-area:1/1;min-width:0;background:var(--paper);padding:8mm;font-size:14px;position:relative}
+header{text-align:center;border-bottom:4px double var(--ink);padding-bottom:.5em}
+h1{font-size:2.5em;font-weight:900;line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3em 1em;border-top:1px solid var(--line);margin-top:.4em;padding-top:.3em;font-weight:500}
+h2{background:var(--ink);color:#fff;font-size:1.25em;padding:.15em .6em;margin:.65em 0 .5em;border-inline-start:8px solid var(--coral)}
+h3{font-size:1.05em;color:var(--sea);line-height:1.35}
+.grid{display:grid;gap:.6em}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr;align-items:start}
+article{border:1px solid var(--line);background:#fff;break-inside:avoid}
+article>div:last-child{padding:.35em .55em}
+.ph{width:100%;aspect-ratio:4/3;background-color:#bcdde2;background-position:center;background-size:cover;background-repeat:no-repeat}
+.wide{aspect-ratio:16/9}
+article p{font-size:.93em}
+b.k{color:var(--coral)}
+.qa{background:var(--foam);border-top:3px solid var(--sea);padding:.4em .7em;margin-top:.5em;break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin-top:.4em;font-size:.92em}
+th,td{border:1px solid var(--line);padding:.12em .45em;text-align:right}th{background:var(--foam)}
+i.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-inline-end:.35em;background:var(--c)}
+ul{padding-inline-start:1.2em}li::marker{color:var(--coral)}
+footer{margin-top:.8em;border-top:4px double var(--ink);padding-top:.35em;text-align:center;font-size:.88em;font-weight:700}
+.page{cursor:pointer}
+.book{position:relative}.page{z-index:1}.page.top{z-index:2}
+.flap{opacity:.5;position:absolute;inset:0;z-index:3;pointer-events:none;filter:drop-shadow(0 0 10px #0005)}.flap div{width:100%;height:100%;clip-path:polygon(0 0,0 0,0 0)}
+.turn{position:fixed;bottom:0;z-index:10;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer}
+.turn::before{content:"";position:absolute;inset:0;opacity:.5;background:linear-gradient(45deg,#fff 0 50%,#0e4c6d 50%,#fff 75%,#d3e2e9)}
+#prev::before{transform:scaleX(-1)}.turn.peeking::before{opacity:0}
+.flap.go{opacity:1}
+.turn[hidden]{display:none}.turn:focus-visible{outline:3px solid var(--sea)}
+#next{left:max(0px,calc(50% - 105mm))}#prev{right:max(0px,calc(50% - 105mm))}
+@media screen and (max-width:700px){body{padding:0}.page{padding:12px}h1{font-size:1.8em}.g4{grid-template-columns:1fr 1fr}.g3,.g2{grid-template-columns:1fr}}
+@page{size:A4;margin:0}
+@media print{
+body{background:#fff;padding:0;overflow:visible}
+.turn,.flap{display:none!important}.page{clip-path:none!important}
+.book{display:block;max-width:none;perspective:none}
+.page{width:210mm;height:297mm;overflow:hidden;box-shadow:none;font-size:9.4pt;padding:7mm 8mm;line-height:1.45;display:flex;flex-direction:column}
+#p1{break-after:page}
+footer{margin-top:auto}
+.g4 .ph{aspect-ratio:4/3}.g3 .ph{aspect-ratio:8/5}.tall{aspect-ratio:2/1!important}
+}
+h1,h3,th,footer,.meta{color:var(--sea)}header,footer{border-color:var(--sea)}
+h2{background:var(--sea);border:0;border-radius:6px}
+article{border-color:var(--line);border-radius:6px;overflow:hidden}.qa{border-radius:6px;border-top-width:2px}
+@media screen{.sec h2{margin:1.3em 0 .7em}.grid{gap:.9em}article>div:last-child{padding:.55em .7em}body{line-height:1.7}}
+h1{font-size:3em}.sec h2{font-size:1.55em}.sec h3{font-size:1.22em}
+@media screen and (max-width:700px){h1{font-size:2.1em}}
+@media print{h1{font-size:2.7em}.sec h2{font-size:1.4em;margin:.45em 0 .35em}.sec h3{font-size:1.15em}}
+</style>
 </head>
 <body>
+<main class="book" id="book">
 
-  <div class="scene">
-    <div class="book" id="book">
+<section class="page" id="p1" aria-label="الصفحة الأولى">
+<header>
+<h1>صحيفة علمية: عجائب البحار والمحيطات</h1>
+<div class="meta"><span>الطالبات: ود وليد، سارة عبدالله، فلوه حسان، سما رمضان</span><span>المادة: العلوم والبيئة البحرية</span><span>التاريخ: 2026</span></div>
+</header>
 
-      <!-- الصفحة الأولى -->
-      <article class="sheet" id="page1">
-        <header class="header">
-          <h1>بحث علمي: عجائب البحار والمحيطات</h1>
-          <p class="subtitle">أسرار الكائنات البحرية، الظواهر الطبيعية، والمخاطر البيئية</p>
-          <div class="meta-grid">
-            <div><strong>الطالبات المشاركات:</strong> ود وليد، سارة عبدالله، فلوه حسان، سما رمضان</div>
-            <div><strong>المادة:</strong> العلوم والبيئة البحرية</div>
-            <div><strong>التاريخ:</strong> 2026</div>
-          </div>
-        </header>
+<div class="sec s1">
+<h2>الكائنات البحرية الخطيرة</h2>
+<div class="grid g4">
+<article><div class="ph" style="background-image:url('images/jellyfish.jpeg')" role="img" aria-label="قنديل البحر المكعب"></div><div><h3>قنديل البحر المكعب</h3><p>مجساته تحمل خلايا لاسعة سمها قد يوقف القلب. <b class="k">الوقاية:</b> ملابس واقية، وعند اللسع خل وإسعاف فوري.</p></div></article>
+<article><div class="ph" style="background-image:url('images/octopus.jpeg')" role="img" aria-label="الأخطبوط ذو الحلقات الزرقاء"></div><div><h3>الأخطبوط ذو الحلقات الزرقاء</h3><p>صغير الحجم، وعضته تنقل سماً يسبب الشلل. <b class="k">الوقاية:</b> لا تلمسيه، وحلقاته الزرقاء إنذار.</p></div></article>
+<article><div class="ph" style="background-image:url('images/stonefish.jpeg')" role="img" aria-label="السمكة الصخرية"></div><div><h3>السمكة الصخرية</h3><p>من أشد الأسماك سماً، وتتخفى كأنها صخرة. <b class="k">الوقاية:</b> ارتداء حذاء بحر في المياه الضحلة.</p></div></article>
+<article><div class="ph" style="background-image:url('images/shark.jpeg')" role="img" aria-label="القرش الأبيض الكبير"></div><div><h3>القرش الأبيض الكبير</h3><p>مفترس قوي بحاسة شم حادة، وهجومه على البشر نادر. <b class="k">الوقاية:</b> تجنب السباحة عند وجوده.</p></div></article>
+</div>
+<div class="qa"><p><b>س1: هل كل الكائنات الخطيرة كبيرة الحجم؟</b> ج: لا، فالأخطبوط ذو الحلقات الزرقاء صغير وسمه قاتل.</p><p><b>س2: ماذا نفعل إذا رأينا كائناً غريباً؟</b> ج: لا نلمسه، ونبتعد بهدوء ونخبر شخصاً بالغاً أو المنقذ.</p></div>
 
-        <section class="section">
-          <h2 class="section-title">1. الكائنات البحرية الخطيرة</h2>
-          <div class="grid-4">
-            <div class="card">
-              <div>
-                <h3><span class="badge-num">1</span>قنديل البحر المكعب</h3>
-                <p>جسمه شفاف وله لوامس طويلة؛ يُعد من أكثر الكائنات البحرية سمّية، وقد تكون لسعته قاتلة خلال دقائق.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="قنديل البحر المكعب" style="background-image: url('images/jellyfish.jpeg');"></div>
-            </div>
+</div>
+<div class="sec s2">
+<h2>فقرة ود: لماذا يبدو البحر بألوان مختلفة؟</h2>
+<div class="grid g2">
+<div><p>يمتص الماء الألوان الحمراء من ضوء الشمس أكثر من الزرقاء، فيبدو البحر أزرق. ويتغير اللون بحسب العمق وما يعيش أو يعلق في الماء.</p>
+<table><tr><th>لون البحر</th><th>السبب</th></tr>
+<tr><td><i class="dot" style="--c:#123f8c"></i>أزرق داكن</td><td>مياه عميقة وصافية</td></tr>
+<tr><td><i class="dot" style="--c:#21c4c4"></i>فيروزي</td><td>مياه ضحلة وقاع رملي فاتح</td></tr>
+<tr><td><i class="dot" style="--c:#2f8f4e"></i>أخضر</td><td>كثرة العوالق النباتية</td></tr>
+<tr><td><i class="dot" style="--c:#9b7446"></i>بني</td><td>طين ورواسب</td></tr>
+<tr><td><i class="dot" style="--c:#b8432f"></i>محمر</td><td>تكاثر طحالب معينة (المد الأحمر)</td></tr></table></div>
+<div><div class="ph wide" style="background-image:url('images/sea-colors.jpeg')" role="img" aria-label="تدرج ألوان البحر"></div>
+<div class="qa"><p><b>س: لماذا يبدو الماء في الكأس بلا لون؟</b></p><p>ج: لأن كميته قليلة، فلا يظهر امتصاصه للضوء.</p></div></div>
+</div>
 
-            <div class="card">
-              <div>
-                <h3><span class="badge-num">2</span>الأخطبوط ذو الحلقات الزرقاء</h3>
-                <p>صغير الحجم ويتميز بحلقاته الزرقاء اللامعة، وسُمّه شديد الخطورة ولا يوجد له ترياق محدد.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="الأخطبوط ذو الحلقات الزرقاء" style="background-image: url('images/octopus.jpeg');"></div>
-            </div>
+</div>
+<div class="sec s3">
+<h2>أهمية النباتات البحرية</h2>
+<div class="grid g2">
+<div><ul>
+<li>تنتج العوالق النباتية والطحالب نحو نصف أكسجين الأرض.</li>
+<li>تمتص ثاني أكسيد الكربون وتساعد في تلطيف المناخ.</li>
+<li>أساس السلسلة الغذائية في البحر.</li>
+<li>مأوى وحضانة لصغار الأسماك.</li>
+<li>تثبت الأعشاب البحرية القاع وتقلل تآكل الشواطئ.</li>
+<li>تدخل في صناعة الأغذية والأدوية.</li>
+</ul>
+<div class="qa"><p><b>س: هل المرجان نبات؟</b> ج: لا، هو حيوان تعيش داخله طحالب تمده بالغذاء.</p><p><b>س: كيف نحمي النباتات البحرية؟</b> ج: بمنع رمي النفايات وعدم إتلاف القاع.</p></div></div>
+<div class="ph tall" style="background-image:url('images/coral-reef.jpeg')" role="img" aria-label="الشعاب المرجانية والنباتات البحرية"></div>
+</div>
+</div>
+<footer>إعداد الطالبات: ود وليد • سارة عبدالله • فلوه حسان • سما رمضان — مشروع العلوم والبيئة البحرية 2026</footer>
+</section>
 
-            <div class="card">
-              <div>
-                <h3><span class="badge-num">3</span>السمكة الصخرية</h3>
-                <p>تتشابه ألوانها وشكلها مع الصخور، والدوس على أشواكها يسبب ألماً وخطراً شديداً.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="السمكة الصخرية" style="background-image: url('images/stonefish.jpeg');"></div>
-            </div>
+<section class="page" id="p2" aria-label="الصفحة الثانية" inert>
+<div class="sec s2">
+<h2 style="margin-top:0">فقرة سما: المشكلات والظواهر البحرية</h2>
+<div class="grid g3">
+<article><div class="ph" style="background-image:url('images/currents.jpeg')" role="img" aria-label="التقاء التيارات البحرية"></div><div><h3>التقاء التيارات البحرية</h3><p><b class="k">السبب:</b> اختلاف الحرارة والملوحة والكثافة، فيظهر خط فاصل بين المياه.</p><p><b class="k">الحل:</b> ظاهرة طبيعية؛ ندرسها ونحذر السباحة قربها.</p></div></article>
+<article><div class="ph" style="background-image:url('images/shipwreck.jpeg')" role="img" aria-label="حطام سفينة غارقة"></div><div><h3>حطام سفينة غارقة</h3><p><b class="k">السبب:</b> العواصف أو الاصطدام أو الأعطال.</p><p><b class="k">الحل:</b> صيانة السفن ومتابعة الطقس وإزالة المواد الضارة من الحطام.</p></div></article>
+<article><div class="ph" style="background-image:url('images/waves.jpeg')" role="img" aria-label="الأمواج العاتية"></div><div><h3>الأمواج العاتية</h3><p><b class="k">السبب:</b> الرياح القوية والعواصف.</p><p><b class="k">الحل:</b> الالتزام بالتحذيرات وبناء حواجز للأمواج.</p></div></article>
+<article><div class="ph" style="background-image:url('images/turtle.jpeg')" role="img" aria-label="سلحفاة عالقة في الشباك"></div><div><h3>سلحفاة عالقة في الشباك</h3><p><b class="k">السبب:</b> شباك الصيد المهملة والصيد العشوائي.</p><p><b class="k">الحل:</b> جمع الشباك القديمة واستخدام أدوات صيد آمنة.</p></div></article>
+<article><div class="ph" style="background-image:url('images/oil-spill.jpeg')" role="img" aria-label="تلوث البحر بالنفط"></div><div><h3>تلوث البحر بالنفط</h3><p><b class="k">السبب:</b> حوادث الناقلات وتسرب الآبار والأنابيب.</p><p><b class="k">الحل:</b> حواجز عائمة وشفط النفط ومراقبة صارمة.</p></div></article>
+<article><div class="ph" style="background-image:url('images/coral-bleaching.jpeg')" role="img" aria-label="ابيضاض الشعاب المرجانية"></div><div><h3>ابيضاض الشعاب المرجانية</h3><p><b class="k">السبب:</b> ارتفاع حرارة الماء فيفقد المرجان طحالبه.</p><p><b class="k">الحل:</b> تقليل الانبعاثات والتلوث وحماية الشعاب.</p></div></article>
+</div>
 
-            <div class="card">
-              <div>
-                <h3><span class="badge-num">4</span>القرش الأبيض الكبير</h3>
-                <p>من الأسماك المفترسة الضخمة في المحيطات، وعضته خطيرة وقد تكون مميتة في حالات نادرة.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="القرش الأبيض الكبير" style="background-image: url('images/shark.jpeg');"></div>
-            </div>
-          </div>
+</div>
+<div class="sec s1">
+<h2>حوادث بحرية تاريخية وتحليل الصور</h2>
+<div class="grid g2">
+<article><div class="ph wide" style="background-image:url('images/costa-concordia.jpeg')" role="img" aria-label="سفينة كوستا كونكورديا"></div><div><h3>حادثة سفينة كوستا كونكورديا</h3><p><b>13 يناير 2012</b></p><p>اقتربت السفينة كثيراً من جزيرة جيليو الإيطالية فاصطدمت بالصخور ومالت على جانبها، وتوفي 32 شخصاً.</p><p><b class="k">الدرس:</b> الالتزام بمسار الملاحة وسرعة الإخلاء.</p></div></article>
+<article><div class="ph wide" style="background-image:url('images/tsunami.jpeg')" role="img" aria-label="تسونامي يضرب منطقة ساحلية"></div><div><h3>زلزال وتسونامي لشبونة</h3><p><b>1 نوفمبر 1755</b></p><p>ضرب زلزال عنيف العاصمة البرتغالية، تبعته أمواج تسونامي وحرائق دمرت معظم المدينة وقتلت عشرات الآلاف.</p><p><b class="k">الدرس:</b> أهمية الإنذار المبكر والتوجه للمرتفعات.</p><p><small>الصورة توضيحية لتسونامي.</small></p></div></article>
+</div>
+<div class="qa"><h3>أسئلة لتحليل أي صورة بحرية</h3>
+<div class="grid g2"><ul><li>ماذا ترين في الصورة؟</li><li>أين ومتى يمكن أن يحدث هذا المشهد؟</li><li>هل سببه طبيعي أم بشري؟</li></ul><ul><li>ما الكائنات أو الأشخاص المتأثرون؟</li><li>ما الحل أو طريقة الوقاية؟</li><li>ما العنوان الذي تقترحينه للصورة؟</li></ul></div></div>
+</div>
+<footer>إعداد الطالبات: ود وليد • سارة عبدالله • فلوه حسان • سما رمضان — مشروع العلوم والبيئة البحرية 2026</footer>
+</section>
+</main>
 
-          <div class="qa-box">
-            <strong>س1:</strong> ما الحيوان البحري الذي يُعد من أكثر الكائنات البحرية سمّية؟ &nbsp;|&nbsp; <strong>ج:</strong> قنديل البحر المكعب.<br />
-            <strong>س2:</strong> ما الذي يميز الأخطبوط ذو الحلقات الزرقاء؟ &nbsp;|&nbsp; <strong>ج:</strong> صغر حجمه وحلقاته الزرقاء اللامعة مع شدة سُمّيته.
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="grid-2">
-            <div>
-              <h2 class="section-title">2. فقرة ود: لماذا يبدو البحر بألوان مختلفة؟</h2>
-              <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">
-                الماء النقي عديم اللون تقريباً، لكن البحر يبدو أزرق غالباً بسبب امتصاص الماء للألوان الدافئة وتشتت الضوء الأزرق.
-              </p>
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width: 34%;">لون البحر</th>
-                    <th>السبب الرئيسي</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>الأزرق</strong></td><td>تفاعل ضوء الشمس مع الماء وتشتت الضوء</td></tr>
-                  <tr><td><strong>الأخضر والفيروزي</strong></td><td>المياه الضحلة والرمال والشعاب المرجانية</td></tr>
-                  <tr><td><strong>البني والأصفر</strong></td><td>الطين والرواسب والرمال</td></tr>
-                  <tr><td><strong>الأحمر والوردي</strong></td><td>تكاثر أنواع معينة من الطحالب والبكتيريا</td></tr>
-                  <tr><td><strong>الرمادي والداكن</strong></td><td>الغيوم والعواصف وقلة ضوء الشمس</td></tr>
-                </tbody>
-              </table>
-              <div class="img-slot" role="img" aria-label="تدرج ألوان البحر" style="background-image: url('images/sea-colors.jpeg');"></div>
-              <div class="qa-box">
-                <strong>س:</strong> ما لون الماء النقي؟ &nbsp;|&nbsp; <strong>ج:</strong> عديم اللون تقريباً.
-              </div>
-            </div>
-
-            <div>
-              <h2 class="section-title">3. أهمية النباتات البحرية</h2>
-              <ul class="clean-list">
-                <li>تمد الحيوانات البحرية بالغذاء والأكسجين.</li>
-                <li>تحمي الكائنات الصغيرة من المفترسات.</li>
-                <li>تحفظ توازن الحياة في المحيط.</li>
-                <li>تثبت جذورها التربة وتمنع انجرافها.</li>
-                <li>تساعد في تنقية المياه لتبقى صافية.</li>
-                <li>تمتص الكربون لتخفف من تغير المناخ.</li>
-              </ul>
-              <div class="img-slot tall" role="img" aria-label="الأعشاب والنباتات البحرية" style="background-image: url('images/coral-reef.jpeg');"></div>
-              <div class="qa-box">
-                <strong>س:</strong> ماذا توفر النباتات البحرية للحيوانات؟ &nbsp;|&nbsp; <strong>ج:</strong> الغذاء والأكسجين.<br />
-                <strong>س:</strong> كيف تحمي الكائنات الصغيرة؟ &nbsp;|&nbsp; <strong>ج:</strong> تحميها من المفترسات.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <span class="page-indicator">صفحة 1 من 2</span>
-        <button type="button" class="page-turn-btn btn-next" id="nextBtn">
-          اقلب الصفحة <span>←</span>
-        </button>
-      </article>
-
-      <!-- الصفحة الثانية -->
-      <article class="sheet" id="page2">
-        <section class="section">
-          <h2 class="section-title">4. فقرة سما: المشكلات والظواهر البحرية</h2>
-          <div class="grid-3">
-            <div class="card">
-              <div>
-                <h3>1. التقاء التيارات البحرية</h3>
-                <p><strong>السبب:</strong> التقاء التيارات واختلاف سرعتها.<br /><strong>الحل:</strong> تجنب الاقتراب ومراقبة التحذيرات.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="التقاء التيارات البحرية" style="background-image: url('images/currents.jpeg');"></div>
-            </div>
-
-            <div class="card">
-              <div>
-                <h3>2. حطام سفينة غارقة</h3>
-                <p><strong>السبب:</strong> حادث بحري أو اصطدام أو عطل.<br /><strong>الحل:</strong> الالتزام بالسلامة والصيانة الدورية.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="حطام سفينة غارقة" style="background-image: url('images/shipwreck.jpeg');"></div>
-            </div>
-
-            <div class="card">
-              <div>
-                <h3>3. الأمواج العاتية</h3>
-                <p><strong>السبب:</strong> العواصف والرياح الشديدة.<br /><strong>الحل:</strong> الابتعاد عن الشواطئ وقت التحذيرات.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="الأمواج العاتية" style="background-image: url('images/waves.jpeg');"></div>
-            </div>
-
-            <div class="card">
-              <div>
-                <h3>4. سلحفاة عالقة في الشباك</h3>
-                <p><strong>السبب:</strong> التلوث ومخلفات الصيد.<br /><strong>الحل:</strong> التخلص الآمن من الشباك والنفايات.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="سلحفاة عالقة في الشباك" style="background-image: url('images/turtle.jpeg');"></div>
-            </div>
-
-            <div class="card">
-              <div>
-                <h3>5. تلوث البحر بالنفط</h3>
-                <p><strong>السبب:</strong> حادث أو تسرب من ناقلة نفط.<br /><strong>الحل:</strong> احتواء التسرب وتنظيف المياه.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="تلوث البحر بالنفط" style="background-image: url('images/oil-spill.jpeg');"></div>
-            </div>
-
-            <div class="card">
-              <div>
-                <h3>6. ابيضاض الشعاب المرجانية</h3>
-                <p><strong>السبب:</strong> ارتفاع حرارة مياه البحر.<br /><strong>الحل:</strong> الحد من التلوث وحماية البيئة.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="ابيضاض الشعاب المرجانية" style="background-image: url('images/coral-bleaching.jpeg');"></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <h2 class="section-title">5. حوادث بحرية تاريخية وتحليل الصور</h2>
-          <div class="grid-2">
-            <div class="card">
-              <div>
-                <h3>حادثة سفينة كوستا كونكورديا (13 يناير 2012)</h3>
-                <p>اصطدمت السفينة السياحية بصخور ساحلية قرب جزيرة جيليو في إيطاليا، ما أدى إلى جنوحها وغرق جزء منها وإجلاء الركاب.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="سفينة كوستا كونكورديا" style="background-image: url('images/costa-concordia.jpeg');"></div>
-            </div>
-
-            <div class="card">
-              <div>
-                <h3>زلزال وتسونامي لشبونة (1 نوفمبر 1755)</h3>
-                <p>وقع يوم السبت في البرتغال؛ سببه زلزال قوي في المحيط الأطلسي أحدث أمواج تسونامي وأضراراً كبيرة في السواحل.</p>
-              </div>
-              <div class="img-slot" role="img" aria-label="تسونامي لشبونة" style="background-image: url('images/tsunami.jpeg');"></div>
-            </div>
-          </div>
-
-          <div class="qa-box">
-            <strong>أسئلة تحليل أي صورة بحرية:</strong>
-            ماذا ألاحظ في الصورة؟ • ما المشكلة التي تظهر؟ • ما الأسباب المحتملة؟ • ما النتائج المترتبة؟ • ما الحلول المقترحة للحد من أضرارها؟
-          </div>
-        </section>
-
-        <div class="footer-note">
-          إعداد الطالبات: ود وليد • سارة عبدالله • فلوه حسان • سما رمضان — مشروع العلوم والبيئة البحرية 2026
-        </div>
-
-        <button type="button" class="page-turn-btn btn-prev" id="prevBtn">
-          <span>→</span> الرجوع للصفحة 1
-        </button>
-        <span class="page-indicator">صفحة 2 من 2</span>
-      </article>
-
-    </div>
-  </div>
-
-  <script>
-    const book = document.getElementById('book');
-    const nextBtn = document.getElementById('nextBtn');
-    const prevBtn = document.getElementById('prevBtn');
-
-    // معاينة سحب الصفحة عند تمرير الفأرة على سهم "اقلب الصفحة"
-    nextBtn.addEventListener('mouseenter', () => {
-      if (!book.classList.contains('flipped')) {
-        book.classList.add('peek-next');
-      }
-    });
-    nextBtn.addEventListener('mouseleave', () => {
-      book.classList.remove('peek-next');
-    });
-
-    // قلب الصفحة كاملة عند الضغط
-    nextBtn.addEventListener('click', () => {
-      book.classList.remove('peek-next');
-      book.classList.add('flipped');
-    });
-
-    // معاينة سحب الصفحة عند تمرير الفأرة على سهم الرجوع
-    prevBtn.addEventListener('mouseenter', () => {
-      if (book.classList.contains('flipped')) {
-        book.classList.add('peek-prev');
-      }
-    });
-    prevBtn.addEventListener('mouseleave', () => {
-      book.classList.remove('peek-prev');
-    });
-
-    // الرجوع للصفحة الأولى عند الضغط
-    prevBtn.addEventListener('click', () => {
-      book.classList.remove('peek-prev');
-      book.classList.remove('flipped');
-    });
-  </script>
+<button class="turn" id="next" type="button" aria-label="الصفحة التالية"></button>
+<button class="turn" id="prev" type="button" aria-label="الصفحة السابقة" hidden></button>
+<script>
+const book=document.getElementById('book'),pages=[p1,p2],btns=[next,prev];
+const flap=document.createElement('div');flap.className='flap';flap.innerHTML='<div></div>';book.append(flap);
+const fold=flap.firstChild,SMALL=48,PEEK=200;
+let cur=0,c=0,B=0,raf,busy=false;
+// keeps the part of a polygon where f >= 0
+function cut(pts,f){const out=[];pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length],a=f(p),b=f(q);
+  if(a>=0)out.push(p);if(a*b<0){const t=a/(a-b);out.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]);}});return out;}
+// where the corner button sits, measured on the page itself
+function measure(){B=Math.min(book.offsetHeight,btns[cur].getBoundingClientRect().bottom-book.getBoundingClientRect().top);}
+function draw(){
+  btns[cur].classList.toggle('peeking',c>0);
+  if(c<=0){pages[cur].style.clipPath='';fold.style.clipPath='polygon(0 0,0 0,0 0)';return;}
+  const W=book.offsetWidth,H=book.offsetHeight,k=c+H-B;
+  const rect=[[0,0],[W,0],[W,H],[0,H]];
+  const css=a=>a.length?'polygon('+a.map(([x,u])=>(cur?W-x:x)+'px '+(H-u)+'px').join(',')+')':'polygon(0 0,0 0,0 0)';
+  pages[cur].style.clipPath=css(cut(rect,p=>p[0]+p[1]-k));
+  let back=cut(rect,p=>k-p[0]-p[1]).map(([x,u])=>[k-u,k-x]);
+  [p=>p[0],p=>W-p[0],p=>p[1],p=>H-p[1]].forEach(f=>back=cut(back,f));
+  fold.style.clipPath=css(back);
+  const d=k/Math.SQRT2;
+  fold.style.background=`linear-gradient(${cur?315:45}deg,#0e4c6d ${d}px,#fff ${d+22}px,#d3e2e9 ${d+Math.max(65,c*.6)}px)`;
+}
+function tween(to,ms,done){
+  cancelAnimationFrame(raf);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)ms=0;
+  const from=c,t0=performance.now();
+  (function step(t){const n=ms?Math.min(1,Math.max(0,(t-t0)/ms)):1,e=n<.5?2*n*n:1-2*(1-n)**2;
+    c=from+(to-from)*e;draw();if(n<1)raf=requestAnimationFrame(step);else if(done)done();})(t0);
+}
+function reset(){cancelAnimationFrame(raf);c=0;draw();}
+function show(){pages.forEach((p,i)=>{p.classList.toggle('top',i===cur);p.inert=i!==cur;p.style.clipPath='';btns[i].hidden=i!==cur;btns[i].classList.remove('peeking');});reset();}
+function turn(){
+  if(busy)return;busy=true;measure();c=Math.max(c,SMALL);flap.classList.add('go');
+  tween(book.offsetWidth+B+10,1200,()=>{cur=1-cur;busy=false;flap.classList.remove('go');show();book.scrollIntoView();});
+}
+btns.forEach(b=>{
+  b.onclick=turn;
+  b.onmouseenter=()=>{if(busy)return;measure();c=Math.max(c,SMALL);tween(PEEK,350)};
+  b.onmouseleave=()=>{if(!busy)tween(SMALL,300,reset)};
+});
+book.onclick=()=>{if(!String(getSelection()))turn()};
+// any scroll (window or inner container) closes the peek
+const close=()=>{if(!busy&&c)reset()};
+addEventListener('scroll',close,{capture:true,passive:true});addEventListener('resize',close);
+show();
+</script>
 </body>
 </html>
